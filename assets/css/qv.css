@@ -82,7 +82,7 @@ html.is-nav-open{overflow:hidden}
 .hero__pause{position:absolute;right:calc(var(--pad) + 8px);bottom:14px;z-index:4;width:32px;height:32px;border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.6);color:var(--white)}
 .hero__pause i{position:absolute;left:11px;top:10px;width:3px;height:10px;background:currentColor;box-shadow:6px 0 0 currentColor}
 .hero__pause[aria-pressed="true"] i{left:12px;width:0;height:0;background:none;box-shadow:none;border-style:solid;border-width:5px 0 5px 9px;border-color:transparent transparent transparent currentColor}
-.hero__pause:hover,.hero__pause:focus-visible{border-color:var(--white);outline:none}
+.hero__pause:hover{border-color:var(--white)}
 .sc{position:absolute;inset:0;opacity:0;transition:opacity .22s}
 .sc.on{opacity:1;transition:opacity .35s .22s}
 .sc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}

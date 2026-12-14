@@ -85,6 +85,7 @@
           <li><a href="careers.html">Careers</a></li><li><a href="contacts.html">Contact</a></li>
         </ul></details>
         <a class="btn" href="contacts.html#contact">Talk to sales ${I.arrow}</a>
+        <span class="lang-btn" role="group" aria-label="Language">${I.globe}<b>EN</b><span class="lang-off" aria-disabled="true">UA · in preparation</span></span>
       </nav>`;
     document.getElementById('site-header').outerHTML = html;
   }

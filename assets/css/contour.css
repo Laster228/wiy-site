@@ -123,7 +123,8 @@
 .ct-zoom { display: flex; align-items: center; height: 36px; border: 1px solid rgba(255, 255, 255, 0.25); }
 .ct-sim { display: flex; align-items: center; gap: 10px; font: 500 0.625rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
 .ct-sim__btn { height: 28px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.25); background: rgba(0, 0, 0, 0.5); color: var(--white); font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.ct-sim__btn:hover, .ct-sim__btn:focus-visible { border-color: var(--white); outline: none; }
+.ct-sim__btn:hover { border-color: var(--white); }
+.ct-sim__btn:focus-visible { outline: 1px solid var(--olive); outline-offset: 2px; }
 @media (max-width: 640px) { .ct-sim { flex-direction: column; align-items: flex-end; gap: 6px; } }
 .ct-zoom__btn { width: 34px; height: 100%; display: grid; place-items: center; font: 400 1.05rem var(--mono); color: rgba(255, 255, 255, 0.75); transition: background 0.2s, color 0.2s; }
 .ct-zoom__btn:hover { background: var(--white); color: var(--black); }
