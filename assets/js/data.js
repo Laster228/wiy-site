@@ -31,46 +31,14 @@ WIY.domains = [
 WIY.products = [
   /* ---------------- cUAS ---------------- */
   {
-    slug: 'strila', name: 'STRILA', domain: 'cuas', role: 'Counter-UAV interceptor',
-    headline: 'Battlefield-proven counter-UAV interceptor',
-    tagline: 'A high-speed interceptor UAV built to defeat fast, highly manoeuvrable aerial targets including Shahed-136/131 loitering munitions and reconnaissance drones.',
-    status: 'In service', nsn: true, flagship: true,
-    image: 'assets/img/strila.webp',
-    hero: 'assets/img/photo/strila-kits-snow.webp',
-    kpis: [['415', 'km/h', 'Maximum speed'], ['34', 'km', 'Maximum range'], ['6000', 'm', 'Maximum altitude'], ['700', 'g', 'Payload capacity']],
-    intro: [
-      'Designed as a cost-effective interceptor for Shahed-class threats, STRILA is a fast-deployment, mobile system built to operate within existing air-defence environments. It relieves high-value systems such as Patriot from low-cost drone engagements, delivering an economically sustainable interception layer where it is needed most.',
-      'Engineered for maximum mobility, operational efficiency and battlefield reliability, the QWI Ground Control Station integrates with radar systems to automatically direct STRILA interceptors toward detected targets. On-screen OSD prompts display real-time information, reducing operator workload and accelerating neutralisation.',
-    ],
-    story: {
-      title: 'Restoring economic balance to air defence',
-      text: 'Expendable loitering munitions like the Shahed-136 cost little more than a small car and are built for saturation attacks. Intercepting them with high-end missiles creates a cost imbalance adversaries deliberately exploit. STRILA is engineered to close this gap — precise, high-speed intercepts at a fraction of the cost, preserving high-value air-defence assets for the threats they were built for.',
-      image: 'assets/img/photo/strila-crates.webp',
-    },
-    capabilities: [
-      ['Operation mode', 'Radar cueing and QWI software guide STRILA semi-autonomously to the target sector. The operator takes manual control for the final approach.'],
-      ['Target detection', 'At closer range the operator visually identifies the target using onboard daylight and thermal imaging cameras, supporting precise and confident engagement decisions.'],
-      ['Interception', 'During the final approach the operator steers STRILA directly into the designated target, executing a precise kinetic intercept.'],
-      ['GNSS-denied and EW-contested', 'Protected communication channels and in-flight frequency switching support stable control under active jamming, while radio-beacon navigation ensures mission continuity when GNSS is denied.'],
-      ['Fast and mobile deployment', 'Compact package, no dedicated launch infrastructure. STRILA launches directly from the ground, enabling rapid setup from protected or confined positions.'],
-      ['Reusability', 'STRILA can return and land safely whenever an intercept is not required or the mission changes, then be recharged and redeployed.'],
-    ],
-    specs: [
-      ['Maximum take-off weight', '5.7 kg'], ['Payload', '700 g'], ['Cruise speed', '150–200 km/h'],
-      ['Maximum speed', '415 km/h'], ['Maximum range (one way)', '34 km'], ['Flight time', '15 min'],
-      ['Maximum altitude', '6 000 m'], ['Climb rate', '50 m/s'], ['Optical sensors', 'EO/IR with gimbal'],
-    ],
-    gallery: ['assets/img/photo/gcs-van-dusk.webp', 'assets/img/photo/news-strila-snow.webp', 'assets/img/photo/news-qs-wiy-dusk.webp'],
-  },
-  {
-    slug: 'strila-2-lr', name: 'STRILA 2 LR', domain: 'cuas', role: 'Long-range interceptor',
+    slug: 'strila', name: 'STRILA', domain: 'cuas', role: 'Long-range interceptor',
     headline: 'Interception before the threat reaches the protected area',
-    tagline: 'A long-range version of STRILA with increased range and endurance for engaging attack and reconnaissance UAVs at extended distances.',
+    tagline: 'A long-range interceptor UAV for engaging attack and reconnaissance UAVs at extended distances, before they reach the protected area.',
     status: 'In development',
     image: 'assets/img/strila-2-lr.webp',
     kpis: [['50', 'km', 'Interception range'], ['30', 'min', 'Flight time'], ['310', 'km/h', 'Maximum speed'], ['500', 'g', 'Warhead']],
     intro: [
-      'STRILA 2 LR combines rapid automatic take-off, autonomous navigation to the interception area and AI-assisted terminal guidance.',
+      'STRILA combines rapid automatic take-off, autonomous navigation to the interception area and AI-assisted terminal guidance.',
       'Integration with QWI software, radars and other target-designation sources enables timely threat detection and precise guidance at extended ranges while reducing operator workload.',
     ],
     capabilities: [
@@ -222,7 +190,8 @@ WIY.products = [
   },
 ];
 
-WIY.bySlug = (s) => WIY.products.find((p) => p.slug === (s === 'wiy-gcs' ? 'qwi-gcs' : s)); // old slug before the QWI rename
+WIY.OLD_SLUGS = { 'wiy-gcs': 'qwi-gcs', 'strila-2-lr': 'strila' };   // wiy-gcs: before the QWI rename; STRILA 2 LR became STRILA
+WIY.bySlug = (s) => WIY.products.find((p) => p.slug === (WIY.OLD_SLUGS[s] || s));
 WIY.byDomain = (id) => WIY.products.filter((p) => p.domain === id);
 
 WIY.news = [
