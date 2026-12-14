@@ -66,7 +66,6 @@
           </a>
           <ul class="menu">
             ${domains.map((d) => `<li data-mega><a class="menu__a" href="${domUrl(d.id)}" ${cur === d.id ? 'aria-current="page"' : ''}>${d.name}</a>${megaProducts(d)}</li>`).join('')}
-            <li><a class="menu__a" href="contour.html" ${body.dataset.page === 'contour' ? 'aria-current="page"' : ''}>CONTOUR</a></li>
           </ul>
           <div class="hdr__right">
             <ul class="menu"><li data-mega><a class="menu__a" href="company.html">Company</a>${company}</li></ul>
@@ -82,7 +81,6 @@
             ${byDomain(d.id).map((p) => `<li><a href="${url(p)}">${p.name}<span>${p.role}</span></a></li>`).join('')}
             <li><a href="${domUrl(d.id)}"><b>All ${d.title.toLowerCase()}</b></a></li>
           </ul></details>`).join('')}
-        <a href="contour.html">CONTOUR</a>
         <details><summary>Company${I.plus}</summary><ul>
           <li><a href="company.html">About us</a></li><li><a href="news.html">News</a></li>
           <li><a href="careers.html">Careers</a></li><li><a href="contacts.html">Contact</a></li>
@@ -145,7 +143,7 @@
             </div>
             <div><h4>Products</h4><ul>
               ${domains.map((d) => `<li><a href="${domUrl(d.id)}">${d.title}</a></li>`).join('')}
-              <li><a href="contour.html">CONTOUR</a></li>
+              <li><a href="index.html">CONTOUR</a></li>
               <li><a href="products.html">All products</a></li>
             </ul></div>
             <div><h4>Company</h4><ul>
