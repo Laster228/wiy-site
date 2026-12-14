@@ -4,7 +4,7 @@
  * in the CMS they become theme partials.
  */
 (function () {
-  const { domains, products, news, bySlug, byDomain } = window.WIY;
+  const { domains, products, news, bySlug, byDomain, org } = window.WIY;
   const body = document.body;
   const qs = new URLSearchParams(location.search);
 
@@ -70,7 +70,7 @@
           <div class="hdr__right">
             <ul class="menu"><li data-mega><a class="menu__a" href="company.html">Company</a>${company}</li></ul>
             <a class="icon-btn" href="products.html" aria-label="Search products">${I.search}</a>
-            <button class="lang-btn" type="button" aria-label="Language">${I.globe}EN</button>
+            <span class="lang-btn" role="group" aria-label="Language">${I.globe}<b>EN</b><span class="lang-off" title="Ukrainian version in preparation" aria-disabled="true">UA</span></span>
             <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
           </div>
         </div>
@@ -100,9 +100,15 @@
       li.addEventListener('mouseleave', () => { t = setTimeout(close, 140); });
       li.addEventListener('focusin', () => { close(); li.classList.add('is-open'); hdr.classList.add('is-open'); });
     });
-    document.addEventListener('keydown', (e) => e.key === 'Escape' && close());
-
     const burger = hdr.querySelector('.burger');
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      close();
+      if (document.documentElement.classList.contains('is-nav-open')) {   // mobile menu: close and return focus to its button
+        document.documentElement.classList.remove('is-nav-open'); burger.setAttribute('aria-expanded', 'false'); burger.focus();
+      }
+    });
+
     burger.addEventListener('click', () => {
       const open = document.documentElement.classList.toggle('is-nav-open');
       hdr.classList.toggle('is-open', open);
@@ -152,12 +158,12 @@
               <li><a href="company.html#support">Training &amp; support</a></li>
             </ul></div>
             <div><h4>Get in contact</h4><ul>
-              <li><a href="contacts.html#contact">Talk to sales</a></li><li><a href="contacts.html">Contact us</a></li>
-              <li><a href="mailto:support@wiy.llc">support@wiy.llc</a></li>
+              <li><a href="contacts.html">Contact us</a></li>
+              ${org.contacts.map((c) => `<li><a href="${c.href}">${c.value}</a></li>`).join('')}
             </ul></div>
           </div>
           <div class="ftr__news">
-            <div class="soc">${Object.entries(social).map(([n, d]) => `<a href="#" aria-label="${n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg></a>`).join('')}</div>
+            <div class="soc">${org.social.filter((s) => social[s.name] && s.url).map((s) => `<a href="${s.url}" target="_blank" rel="noopener" aria-label="${s.name}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${social[s.name]}"/></svg></a>`).join('')}</div>
             <form onsubmit="event.preventDefault();this.querySelector('input').value='';this.querySelector('input').placeholder='Thank you for subscribing'">
               <label class="sr-only" for="nl">Email</label>
               <input id="nl" type="email" placeholder="Subscribe to our newsletter" required>
@@ -165,8 +171,8 @@
             </form>
           </div>
           <div class="ftr__bottom">
-            <span>© ${new Date().getFullYear()} WIY Advanced Aerial Systems LLC. All rights reserved.</span>
-            <nav><a href="company.html#credentials">ISO certified</a><a href="company.html#credentials">NCAGE A44NJ</a><a href="#">Legal notice</a><a href="#">Privacy policy</a><a href="#">Terms</a></nav>
+            <span>© ${new Date().getFullYear()} ${org.legalName}. All rights reserved.</span>
+            <nav><a href="company.html#credentials">ISO certified</a><a href="company.html#credentials">NCAGE ${org.ncage}</a>${[['legal', 'Legal notice'], ['privacy', 'Privacy policy'], ['terms', 'Terms']].filter(([k]) => org.docs[k]).map(([k, t]) => `<a href="${org.docs[k]}">${t}</a>`).join('')}</nav>
           </div>
           <div class="ftr__mark" aria-hidden="true"><img src="assets/img/logo-qwi-white.svg" alt=""></div>
         </div>
@@ -174,52 +180,114 @@
   }
 
   /* ---------- Contact partial ---------- */
+  // Topic of the request: sets the copy and which fields are relevant. Role (who is writing) is a separate, optional field.
+  const TOPICS = {
+    sales: { t: 'Sales enquiry', kicker: 'Talk to sales', org: true, product: true,
+      lead: 'Leave your details and a short description of your request. Our sales team will reply with the product catalogue, a recommended configuration and next steps.' },
+    docs: { t: 'Product documentation', kicker: 'Documentation', org: true, product: true,
+      lead: 'Tell us which system and which materials you need. Documents are shared after we verify your organisation.' },
+    support: { t: 'Technical support / warranty', kicker: 'Support', org: false, product: true,
+      lead: 'Describe the system and the issue. The support team will reply on warranty, repair and software updates.' },
+    press: { t: 'Press & media', kicker: 'Press', org: false, product: false,
+      lead: 'Send your media request: the publication, the topic and your deadline.' },
+    careers: { t: 'Careers', kicker: 'Careers', org: false, product: false,
+      lead: 'Tell us about yourself and the role you are interested in.' },
+    other: { t: 'Other', kicker: 'Get in contact', org: false, product: false,
+      lead: 'Leave your details and a short description of your request.' },
+  };
+  const NO_SECRETS = 'Do not submit classified, operationally sensitive or restricted information through this form.';
+
   function contact(el) {
+    const topic = TOPICS[qs.get('topic')] ? qs.get('topic') : (TOPICS[el.dataset.topic] ? el.dataset.topic : 'sales');
     el.outerHTML = `
       <section class="section bg-black" id="contact">
         <div class="container contact">
           <div class="contact__info">
-            <span class="kicker">Talk to sales</span>
+            <span class="kicker" data-topic-kicker>${TOPICS[topic].kicker}</span>
             <h2 class="t-h1">${el.dataset.title || 'Get in contact'}</h2>
-            <p class="t-lead t-body">Leave your details and a short description of your request. We’ll send the latest product catalogue, prepare a commercial offer with a recommended configuration, and advise on deployment, training and service.</p>
+            <p class="t-lead t-body" data-topic-lead>${TOPICS[topic].lead}</p>
             <dl>
-              <div><dt>Sales</dt><dd><a href="mailto:wiydrones@gmail.com">wiydrones@gmail.com</a></dd></div>
-              <div><dt>Support</dt><dd><a href="mailto:support@wiy.llc">support@wiy.llc</a></dd></div>
-              <div><dt>NCAGE code</dt><dd>A44NJ</dd></div>
+              ${org.contacts.filter((c) => c.id !== 'phone').map((c) => `<div><dt>${c.label}</dt><dd><a href="${c.href}">${c.value}</a></dd></div>`).join('')}
+              <div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div>
             </dl>
-            <div class="verify">${I.shield}<span>Due to wartime conditions we verify every party we engage with. Please introduce yourself and your organisation — this is required for security.</span></div>
+            <div class="verify">${I.shield}<span>Due to wartime conditions we verify every party we engage with. For sales and documentation requests, please introduce your organisation.</span></div>
           </div>
-          <form class="form" data-contact novalidate>
+          <form class="form" data-contact method="post" action="#contact" novalidate>
             <div class="form form__fields">
               <div class="form__row">
+                <div class="field"><label for="f0">Topic *</label><select id="f0" name="topic" required>
+                  ${Object.entries(TOPICS).map(([k, v]) => `<option value="${k}" ${k === topic ? 'selected' : ''}>${v.t}</option>`).join('')}</select></div>
+                <div class="field"><label for="f5">I am</label><select id="f5" name="type">
+                  <option value="">Prefer not to say</option><option>Defence forces unit</option><option>Government / procurement agency</option><option>Foreign MoD / armed forces</option><option>Foundation / volunteer organisation</option><option>Industry partner</option><option>Media</option><option>Job applicant</option><option>Other</option></select></div>
+              </div>
+              <div class="form__row">
                 <div class="field"><label for="f1">Full name *</label><input id="f1" name="name" required autocomplete="name"></div>
-                <div class="field"><label for="f2">Organisation / unit *</label><input id="f2" name="org" required autocomplete="organization"></div>
+                <div class="field" data-need="org"><label for="f2">Organisation / unit <span data-req>*</span></label><input id="f2" name="org" autocomplete="organization"></div>
               </div>
               <div class="form__row">
                 <div class="field"><label for="f3">Email *</label><input id="f3" type="email" name="email" required autocomplete="email"></div>
                 <div class="field"><label for="f4">Phone / Signal</label><input id="f4" type="tel" name="phone" autocomplete="tel"></div>
               </div>
-              <div class="form__row">
-                <div class="field"><label for="f5">I am</label><select id="f5" name="type">
-                  <option>Defence forces unit</option><option>Government / procurement agency</option><option>Foreign MoD / armed forces</option><option>Foundation / volunteer organisation</option><option>Industry partner</option><option>Media</option></select></div>
-                <div class="field"><label for="f6">System of interest</label><select id="f6" name="product"><option value="">Not decided yet</option>
-                  ${domains.map((d) => `<optgroup label="${d.title}">${byDomain(d.id).map((p) => `<option value="${p.slug}">${p.name}</option>`).join('')}</optgroup>`).join('')}
-                  <option value="custom">Custom / special project</option></select></div>
-              </div>
-              <div class="field"><label for="f7">Introduce yourself and your request *</label><textarea id="f7" name="message" required></textarea></div>
-              <label class="check"><input type="checkbox" required> I agree to the processing of my personal data to respond to this request.</label>
+              <div class="field" data-need="product"><label for="f6">System of interest</label><select id="f6" name="product"><option value="">Not decided yet</option>
+                <option value="contour">CONTOUR — layered air defence</option>
+                ${domains.map((d) => `<optgroup label="${d.title}">${byDomain(d.id).map((p) => `<option value="${p.slug}">${p.name}</option>`).join('')}</optgroup>`).join('')}
+                <option value="custom">Custom / special project</option></select></div>
+              <div class="field"><label for="f7">Your request *</label><textarea id="f7" name="message" required aria-describedby="f7n"></textarea>
+                <p class="form__note" id="f7n">${NO_SECRETS}</p></div>
+              <label class="check"><input type="checkbox" name="consent" required> I agree to the processing of my personal data to respond to this request.</label>
+              <p class="form__err" role="alert" hidden>The request could not be sent. Please try again, or write to us directly at <a href="${org.contacts[0].href}">${org.contacts[0].value}</a>.</p>
               <div><button class="btn btn--light" type="submit">Send request ${I.arrow}</button></div>
             </div>
-            <div class="form__ok" role="status"><b>Thank you.</b> Your request has been received — our team will contact you after verification.</div>
+            <div class="form__ok" role="status" tabindex="-1"><b>Thank you.</b> Your request has been received. We will reply after verification.</div>
           </form>
         </div>
       </section>`;
   }
+
+  // Context passed in by links: ?topic=…&product=… (never personal data) or data-topic / data-product on a same-page link.
+  function setContext(f, topic, product) {
+    if (topic && TOPICS[topic]) f.topic.value = topic;
+    if (product && [...f.product.options].some((o) => o.value === product)) f.product.value = product;
+    applyTopic(f);
+  }
+  function applyTopic(f) {
+    const t = TOPICS[f.topic.value] || TOPICS.sales;
+    const sec = f.closest('section');
+    sec.querySelector('[data-topic-kicker]').textContent = t.kicker;
+    sec.querySelector('[data-topic-lead]').textContent = t.lead;
+    const o = f.querySelector('[data-need="org"]');
+    f.org.required = t.org; o.querySelector('[data-req]').hidden = !t.org;
+    f.querySelector('[data-need="product"]').hidden = !t.product;
+  }
+  // Sends JSON to org.formEndpoint; without an endpoint a local mock answers (window.WIY_FORM_MOCK = 'error' to test the failure path).
+  function send(data) {
+    if (org.formEndpoint) {
+      return fetch(org.formEndpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then((r) => { if (!r.ok) throw new Error(r.status); });
+    }
+    return new Promise((ok, fail) => setTimeout(() => (window.WIY_FORM_MOCK === 'error' ? fail(new Error('mock')) : ok()), 600));
+  }
   function bindForms() {
-    document.querySelectorAll('[data-contact]').forEach((f) => f.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (f.reportValidity()) f.classList.add('is-sent');
-    }));
+    document.querySelectorAll('[data-contact]').forEach((f) => {
+      setContext(f, qs.get('topic'), qs.get('product'));
+      f.topic.addEventListener('change', () => applyTopic(f));
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (f.classList.contains('is-sending') || !f.reportValidity()) return;
+        const err = f.querySelector('.form__err'); const btn = f.querySelector('button[type=submit]');
+        err.hidden = true; f.classList.add('is-sending'); btn.disabled = true;
+        const data = Object.fromEntries(new FormData(f)); data.page = location.pathname.split('/').pop() || 'index.html';
+        send(data).then(() => { f.classList.add('is-sent'); f.querySelector('.form__ok').focus(); })
+          .catch(() => { err.hidden = false; })
+          .finally(() => { f.classList.remove('is-sending'); btn.disabled = false; });
+      });
+    });
+    // same-page links that carry a context: <a href="#contact" data-topic="docs" data-product="strila">
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[href="#contact"][data-topic], a[href="#contact"][data-product]');
+      const f = document.querySelector('[data-contact]');
+      if (a && f) setContext(f, a.dataset.topic, a.dataset.product);
+    });
   }
 
   /* ---------- Components ---------- */
@@ -233,13 +301,16 @@
         <div class="card__kpis">${p.kpis.slice(0, 3).map(([v, u, l]) => `<div><b>${v}${u ? ' ' + u : ''}</b>${l}</div>`).join('')}</div>
       </div>
     </a>`;
-  const post = (n) => `
-    <a class="post rv" href="news.html">
+  // A post links out only when it has its own address (n.url); until then it is a plain, non-clickable item.
+  const post = (n) => {
+    const inner = `
       <div class="post__img"><img src="${n.image}" alt="" loading="lazy"></div>
       <time>${n.date} · ${n.source}</time>
-      <h3>${n.title}</h3>
-      <span class="more">Read more ${I.arrow}</span>
-    </a>`;
+      <h3>${n.title}</h3>`;
+    return n.url
+      ? `<a class="post rv" href="${n.url}" target="_blank" rel="noopener">${inner}<span class="more">Read at ${n.source} ${I.arrow}</span></a>`
+      : `<article class="post post--static rv">${inner}</article>`;
+  };
 
   /* ---------- Home slider ---------- */
   function slider(root) {
@@ -298,7 +369,17 @@
   /* ---------- Product page ---------- */
   function product(root) {
     if (PAGE[qs.get('p')]) { location.replace(PAGE[qs.get('p')]); return; }   // the old template is replaced by the product's own page
-    const p = bySlug(qs.get('p')) || bySlug('strila');
+    const p = bySlug(qs.get('p'));
+    if (!p) {   // unknown address: say so, never fall back to another product
+      document.title = 'Product not found | QWI Industries';
+      root.innerHTML = `<section class="phead"><div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="products.html">Products</a></nav>
+        <h1 class="t-display">Product not found</h1>
+        <p class="t-lead t-body mt-s">This product page does not exist or has moved. <a class="more more--u" href="products.html">All products ${I.arrow}</a></p>
+      </div></section>`;
+      document.getElementById('hdr')?.classList.add('on-light');
+      return;
+    }
     const d = domains.find((x) => x.id === p.domain);
     body.dataset.domain = d.id;
     document.title = `${p.name} — ${p.role} | QWI Industries`;
@@ -322,7 +403,7 @@
       <div class="subnav"><div class="container">
         <span class="subnav__name">${p.name}</span>
         <nav aria-label="On this page">${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
-        <a class="btn btn--sm" href="#contact">Request information</a>
+        <a class="btn btn--sm" href="#contact" data-topic="sales" data-product="${p.slug}">Request information</a>
       </div></div>
 
       <section class="section" id="overview">
@@ -392,8 +473,8 @@
             <span class="kicker">Technical specification</span>
             <h2 class="t-h1 mt-s">${p.name} at a glance</h2>
             <div class="dl">
-              <a href="#contact"><b>${p.name} tech sheet (EN)</b><span>PDF ${I.download}</span></a>
-              <a href="#contact"><b>${p.name} brochure</b><span>PDF ${I.download}</span></a>
+              ${(p.docs || []).map((x) => `<a href="${x.url}" download><b>${x.title}</b><span>${x.format} ${I.download}</span></a>`).join('')}
+              <a href="#contact" data-topic="docs" data-product="${p.slug}"><b>Request the ${p.name} tech sheet and brochure</b><span>On request ${I.arrow}</span></a>
             </div>
           </div>
           <dl class="spec-table rv rv-d1">${p.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
@@ -454,6 +535,11 @@
   if (el('home-products')) el('home-products').innerHTML = products.filter((p) => p.domain !== 'gcs').map(card).join('');
   if (el('home-news')) el('home-news').innerHTML = news.slice(0, 3).map(post).join('');
   if (el('news-list')) el('news-list').innerHTML = news.map(post).join('');
+  if (el('org-contacts')) el('org-contacts').innerHTML = [
+    ...org.contacts.map((c) => [c.label, `<a href="${c.href}">${c.value}</a>`, c.note]),
+    ['Procurement', `NCAGE ${org.ncage}`, 'Verified NATO supplier'],
+    ...(org.press ? [['Media', `<a href="${org.press.href}">${org.press.value}</a>`, 'Press &amp; brand requests']] : []),
+  ].map(([k, v, n]) => `<div><span class="kicker">${k}</span><p class="t-h3 mt-s">${v}</p>${n ? `<span>${n}</span>` : ''}</div>`).join('');
   if (el('hero')) slider(el('hero'));
 
   bindHeader();

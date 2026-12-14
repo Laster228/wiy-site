@@ -5,6 +5,29 @@
  */
 window.WIY = window.WIY || {};
 
+/*
+ * Organisation: brand, legal entity and official channels — one source for every
+ * header, footer, contact card and form. Only values already published on the site;
+ * the open questions are listed in knowledge/backlog.md (owner to confirm).
+ * Empty values are not rendered.
+ */
+WIY.org = {
+  brand: 'QWI Industries',
+  legalName: 'WIY Advanced Aerial Systems LLC',   // TODO: owner to confirm the legal entity behind the site
+  group: { name: 'Quantum Systems Group', url: 'https://quantum-systems.com' },
+  ncage: 'A44NJ',
+  contacts: [
+    { id: 'sales', label: 'Sales', value: 'wiydrones@gmail.com', href: 'mailto:wiydrones@gmail.com', note: 'Catalogues, offers, configurations' },
+    { id: 'support', label: 'Support', value: 'support@wiy.llc', href: 'mailto:support@wiy.llc', note: 'Warranty, repair, software updates' },
+    { id: 'general', label: 'General', value: 'info@qwi.llc', href: 'mailto:info@qwi.llc', note: 'General enquiries' },
+    { id: 'phone', label: 'Phone', value: '+380 67 499 8084', href: 'tel:+380674998084', note: '' },
+  ],
+  press: null,                                     // TODO: press contact
+  social: [],                                      // TODO: official profiles — [{ name: 'LinkedIn', url: '…' }]
+  docs: { legal: null, privacy: null, terms: null },   // TODO: approved documents (URLs)
+  formEndpoint: null,                              // TODO: backend; until then the form runs a local mock
+};
+
 WIY.domains = [
   {
     id: 'cuas', name: 'cUAS', title: 'Counter-UAS',

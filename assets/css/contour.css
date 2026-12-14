@@ -161,7 +161,7 @@
 @media (max-width: 1100px) { .ct-notes { display: none; } }
 
 @media (max-width: 900px) {
-  .ct-hud { grid-template-columns: 1fr; } .ct-hud__scale { display: none; }
+  .ct-hud { grid-template-columns: 1fr; bottom: 74px; } .ct-hud__scale { display: none; }
   .ct-zoom__range { width: 70px; }
   .ct-cities__list { gap: 4px; } .ct-cities__city { width: calc(14 * (1ch + 0.08em)); font-size: 0.625rem; letter-spacing: 0.08em; }
   .ct-hero.is-docked .ct-center { width: min(70vw, 420px); bottom: 96px; }
@@ -282,7 +282,7 @@
 .ct-g--l { background: var(--gl); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
 .ct-g--m { width: 11px; height: 11px; background: var(--gm); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .ct-g--s { width: 9px; height: 9px; background: var(--gs); }
-.bg-gray .ct-g, #detection .ct-g { --gl: #2f9c52; --gm: #c08c06; --gs: #d8434b; }
+.bg-gray .ct-g { --gl: #2f9c52; --gm: #c08c06; --gs: #d8434b; }
 
 /* ==========================================================================
    Effectors — the site's product cards (filled from data.js by contour.js) + an echelon filter

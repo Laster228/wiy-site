@@ -8,24 +8,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/qv.css?v=12101757">
+<link rel="stylesheet" href="assets/css/qv.css?v=12141210">
 </head>
 <body>
 
 <header class="hdr">
   <a class="hdr__logo" href="index.html"><img src="assets/img/logo-qwi-black.svg" alt="" width="43" height="28">QWI Industries</a>
-  <nav class="hdr__nav" aria-label="Main">
-    <a href="products.html" aria-current="page">Products</a>
-    <a href="company.html">Company</a>
-    <a href="news.html">News</a>
-    <a href="careers.html">Careers</a>
-    <a href="contacts.html">Contact</a>
-  </nav>
+  <nav class="hdr__nav" id="hdr-nav" aria-label="Main"></nav>
   <div class="hdr__side">
-    <span class="hdr__lang"><b>EN</b> / UA</span>
-    <a class="btn" href="contacts.html">Request specifications</a>
+    <span class="hdr__lang" role="group" aria-label="Language"><b>EN</b> / <span class="lang-off" title="Ukrainian version in preparation" aria-disabled="true">UA</span></span>
+    <a class="btn hdr__cta" href="contacts.html?topic=docs&amp;product=spys#contact">Request specifications</a>
+    <button class="hdr__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i></button>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Mobile" hidden></nav>
 
 <main>
 <section class="hero" id="hero" data-f="0" aria-label="SPYS interceptor">
@@ -33,8 +29,8 @@
     <div class="prodview">
       <div class="prodview__wm" data-t="SPYS" aria-hidden="true">SPYS</div>
       <div class="prodview__sq" role="img" aria-label="SPYS interceptor, top view"><div class="dr"></div></div>
-      <div class="kick">Interceptor</div>
-      <div class="prodview__foot"><h1 class="prodview__tag"><span class="sr-only">SPYS. </span>It launches after the threat.<br>It gets there first.</h1><a class="btn btn--inv" href="contacts.html">Request specifications</a></div>
+      <div class="kick">Interceptor<span class="prodview__st" data-status="spys"></span></div>
+      <div class="prodview__foot"><h1 class="prodview__tag"><span class="sr-only">SPYS. </span>It launches after the threat.<br>It gets there first.</h1><a class="btn btn--inv" href="contacts.html?topic=docs&amp;product=spys#contact">Request specifications</a></div>
     </div>
       <div class="fstage" aria-hidden="true">
         <div class="fnum" id="fnum">01</div><svg class="fnum__svg" width="0" height="0" aria-hidden="true"><clipPath id="fnumClip"><text id="fnumT" class="fnum__clip" x="0" y="0" dy=".86em">01</text></clipPath></svg>
@@ -116,7 +112,7 @@
 <section class="sec sec--dark" id="numbers">
   <div class="sec__in">
     <div class="nums">
-      <div><b>450<small>km/h</small></b>Maximum speed</div>
+      <div data-field="spys:Maximum speed"><b>450<small>km/h</small></b>Maximum speed</div>
       <div><b>45<small>km</small></b>Maximum flight range</div>
       <div><b>16<small>min</small></b>Flight time with payload</div>
       <div><b>55<small>m/s</small></b>Climb rate</div>
@@ -155,7 +151,7 @@
         <div><dt>Maximum altitude</dt><dd>5,000 m</dd></div>
         <div><dt>Operating altitude</dt><dd>50–2,000 m</dd></div>
         <div><dt>Cruise speed</dt><dd>200–220 km/h</dd></div>
-        <div><dt>Maximum speed</dt><dd>450 km/h</dd></div>
+        <div><dt>Maximum speed</dt><dd data-field="spys:Maximum speed">450 km/h</dd></div>
         <div><dt>Climb rate</dt><dd>55 m/s</dd></div>
         <div><dt>Payload</dt><dd>up to 500 g</dd></div>
         <div><dt>Maximum wind</dt><dd>10 m/s</dd></div>
@@ -224,23 +220,20 @@
 <section class="sec sec--dark" id="contact">
   <div class="sec__in cta">
     <div><div class="kick" style="margin-bottom:24px">Next step</div><h2>See how SPYS fits your air defence.</h2></div>
-    <div class="cta__act"><a class="btn btn--inv" href="contacts.html">Request specifications</a><a class="btn btn--ghost" href="contacts.html">Contact sales</a></div>
+    <div class="cta__act"><a class="btn btn--inv" href="contacts.html?topic=docs&amp;product=spys#contact">Request specifications</a><a class="btn btn--ghost" href="contacts.html?topic=sales&amp;product=spys#contact">Contact sales</a></div>
   </div>
 </section>
 </main>
 
 <footer class="ftr">
   <div class="ftr__in">
-    <div class="ftr__top">
-      <div><div class="ftr__brand">QWI Industries</div><p>Interceptor drones and layered air defence systems.</p></div>
-      <div><h3>Products</h3><ul><li><a href="products.html">All products</a></li><li><a href="spys.html">SPYS</a></li><li><a href="index.html">CONTOUR</a></li></ul></div>
-      <div><h3>Company</h3><ul><li><a href="company.html">About</a></li><li><a href="news.html">News</a></li><li><a href="careers.html">Careers</a></li></ul></div>
-      <div><h3>Contact</h3><ul><li><a href="mailto:info@qwi.llc">info@qwi.llc</a></li><li><a href="tel:+380674998084">+380 67 499 8084</a></li><li><a href="contacts.html">Contact form</a></li></ul></div>
-    </div>
-    <div class="ftr__bot"><span>© 2026 QWI Industries</span><span>NCAGE A44NJ</span></div>
+    <div class="ftr__top" id="ftr-top"></div>
+    <div class="ftr__bot" id="ftr-bot"></div>
   </div>
 </footer>
 
-<script src="assets/js/spys.js?v=12101757"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/spys-shell.js?v=12141210"></script>
+<script src="assets/js/spys.js?v=12141210"></script>
 </body>
 </html>
