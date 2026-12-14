@@ -1,5 +1,5 @@
 /*
- * WIY content model — single source of truth for navigation, catalogue and
+ * QWI content model — single source of truth for navigation, catalogue and
  * product pages. In the CMS: `domains` → taxonomy, `products` → post type.
  * Photos under assets/img/photo/placeholder-* are temporary mood images.
  */
@@ -23,7 +23,7 @@ WIY.domains = [
   },
   {
     id: 'gcs', name: 'GCS & Software', title: 'Ground Control & Software',
-    lead: 'The WIY Ground Control Station and software stack — radar integration, semi-autonomous cueing and real-time OSD for interceptor crews.',
+    lead: 'The QWI Ground Control Station and software stack — radar integration, semi-autonomous cueing and real-time OSD for interceptor crews.',
     cover: 'assets/img/photo/gcs-van-dusk.webp',
   },
 ];
@@ -40,7 +40,7 @@ WIY.products = [
     kpis: [['415', 'km/h', 'Maximum speed'], ['34', 'km', 'Maximum range'], ['6000', 'm', 'Maximum altitude'], ['700', 'g', 'Payload capacity']],
     intro: [
       'Designed as a cost-effective interceptor for Shahed-class threats, STRILA is a fast-deployment, mobile system built to operate within existing air-defence environments. It relieves high-value systems such as Patriot from low-cost drone engagements, delivering an economically sustainable interception layer where it is needed most.',
-      'Engineered for maximum mobility, operational efficiency and battlefield reliability, the WIY Ground Control Station integrates with radar systems to automatically direct STRILA interceptors toward detected targets. On-screen OSD prompts display real-time information, reducing operator workload and accelerating neutralisation.',
+      'Engineered for maximum mobility, operational efficiency and battlefield reliability, the QWI Ground Control Station integrates with radar systems to automatically direct STRILA interceptors toward detected targets. On-screen OSD prompts display real-time information, reducing operator workload and accelerating neutralisation.',
     ],
     story: {
       title: 'Restoring economic balance to air defence',
@@ -48,7 +48,7 @@ WIY.products = [
       image: 'assets/img/photo/strila-crates.webp',
     },
     capabilities: [
-      ['Operation mode', 'Radar cueing and WIY software guide STRILA semi-autonomously to the target sector. The operator takes manual control for the final approach.'],
+      ['Operation mode', 'Radar cueing and QWI software guide STRILA semi-autonomously to the target sector. The operator takes manual control for the final approach.'],
       ['Target detection', 'At closer range the operator visually identifies the target using onboard daylight and thermal imaging cameras, supporting precise and confident engagement decisions.'],
       ['Interception', 'During the final approach the operator steers STRILA directly into the designated target, executing a precise kinetic intercept.'],
       ['GNSS-denied and EW-contested', 'Protected communication channels and in-flight frequency switching support stable control under active jamming, while radio-beacon navigation ensures mission continuity when GNSS is denied.'],
@@ -71,11 +71,11 @@ WIY.products = [
     kpis: [['50', 'km', 'Interception range'], ['30', 'min', 'Flight time'], ['310', 'km/h', 'Maximum speed'], ['500', 'g', 'Warhead']],
     intro: [
       'STRILA 2 LR combines rapid automatic take-off, autonomous navigation to the interception area and AI-assisted terminal guidance.',
-      'Integration with WIY software, radars and other target-designation sources enables timely threat detection and precise guidance at extended ranges while reducing operator workload.',
+      'Integration with QWI software, radars and other target-designation sources enables timely threat detection and precise guidance at extended ranges while reducing operator workload.',
     ],
     capabilities: [
       ['AI-assisted terminal guidance', 'Autonomous navigation to the interception area with AI-assisted final approach.'],
-      ['Radar cueing', 'Integration with WIY software, radars and other target-designation sources.'],
+      ['Radar cueing', 'Integration with QWI software, radars and other target-designation sources.'],
       ['Instant video channel switching', 'The operator switches video feeds in flight without landing the drone.'],
     ],
     specs: [
@@ -94,7 +94,7 @@ WIY.products = [
     kpis: [['600', 'km/h', 'Maximum speed'], ['250', 'km/h', 'Cruise speed'], ['12', 'km', 'Engagement range'], ['300', 'g', 'Warhead']],
     intro: [
       'SPYS closes the distance to jet-powered targets quickly and intercepts them before they enter the protected area. Motors, warhead and electronic components are of domestic production, built for operation under extreme load.',
-      'The platform supports automatic take-off, autonomous navigation to the interception area and AI-assisted terminal guidance. Integration with radar and WIY software reduces time from detection to neutralisation.',
+      'The platform supports automatic take-off, autonomous navigation to the interception area and AI-assisted terminal guidance. Integration with radar and QWI software reduces time from detection to neutralisation.',
     ],
     capabilities: [
       ['Jet-target speed envelope', 'Up to 600 km/h to engage jet-powered strike drones.'],
@@ -201,7 +201,7 @@ WIY.products = [
 
   /* ---------------- GCS & Software ---------------- */
   {
-    slug: 'wiy-gcs', name: 'WIY GCS', domain: 'gcs', role: 'Ground control station',
+    slug: 'qwi-gcs', name: 'QWI GCS', domain: 'gcs', role: 'Ground control station',
     headline: 'One platform. Total operational control.',
     tagline: 'Purpose-built for interceptor combat operations — developed with operational military units and refined through battlefield experience.',
     status: 'In service',
@@ -210,7 +210,7 @@ WIY.products = [
     kpis: [['2', '', 'Monitors'], ['RLS', '', 'Radar integration'], ['OSD', '', 'Real-time cues'], ['1', '', 'Antenna module']],
     intro: [
       'A compact system consisting of an antenna module and a protected control case with two monitors, enabling rapid deployment and operation from a safe standoff distance.',
-      'Direct integration with radar systems and WIY software automatically directs interceptors toward the target sector. On-screen OSD prompts display target bearing, altitude and velocity in real time.',
+      'Direct integration with radar systems and QWI software automatically directs interceptors toward the target sector. On-screen OSD prompts display target bearing, altitude and velocity in real time.',
     ],
     capabilities: [
       ['Radar integration', 'Direct integration with radar stations (RLS) for automatic target-sector cueing.'],
@@ -218,11 +218,11 @@ WIY.products = [
       ['Real-time OSD', 'Bearing, altitude and velocity prompts reduce operator workload.'],
       ['Ruggedised', 'Protected transport case built for mobile combat crews.'],
     ],
-    specs: [['Configuration', 'Antenna module + protected control case'], ['Displays', '2 monitors'], ['Integration', 'Radar / RLS, WIY software'], ['Supported interceptors', 'STRILA family, SPYS family']],
+    specs: [['Configuration', 'Antenna module + protected control case'], ['Displays', '2 monitors'], ['Integration', 'Radar / RLS, QWI software'], ['Supported interceptors', 'STRILA family, SPYS family']],
   },
 ];
 
-WIY.bySlug = (s) => WIY.products.find((p) => p.slug === s);
+WIY.bySlug = (s) => WIY.products.find((p) => p.slug === (s === 'wiy-gcs' ? 'qwi-gcs' : s)); // old slug before the QWI rename
 WIY.byDomain = (id) => WIY.products.filter((p) => p.domain === id);
 
 WIY.news = [

@@ -1,5 +1,5 @@
 /*
- * WIY — layout partials and page behaviour.
+ * QWI — layout partials and page behaviour.
  * Header / footer / contact are rendered here so every page shares one source;
  * in the CMS they become theme partials.
  */
@@ -43,7 +43,7 @@
       <div class="mega"><div class="container mega__in">
         <div class="mega__intro">
           <h3>Company</h3>
-          <p>WIY Advanced Aerial Systems develops combat-proven unmanned systems for air defence and tactical operations. A Quantum Systems Group company.</p>
+          <p>QWI Industries develops combat-proven unmanned systems for air defence and tactical operations. A Quantum Systems Group company.</p>
         </div>
         <div class="mega__list">
           ${[['About us', 'company.html'], ['Certifications', 'company.html#credentials'], ['Training & support', 'company.html#support'],
@@ -137,7 +137,7 @@
           <div class="ftr__top">
             <div class="ftr__brand">
               <img src="assets/img/logo-qwi-white.svg" alt="QWI" width="55" height="36">
-              <p>WIY Advanced Aerial Systems — Ukrainian developer and manufacturer of interceptor, reconnaissance and strike UAVs and ground control systems.</p>
+              <p>QWI Industries — Ukrainian developer and manufacturer of interceptor, reconnaissance and strike UAVs and ground control systems.</p>
               <a class="ftr__group" href="https://quantum-systems.com" target="_blank" rel="noopener">A company of <img src="assets/img/qs-logo-white.svg" alt="Quantum Systems"></a>
             </div>
             <div><h4>Products</h4><ul>
@@ -224,7 +224,7 @@
   const tags = (p, glass) => `${p.status ? `<span class="tag ${glass ? 'tag--glass' : ''} ${p.status === 'In service' ? 'tag--live' : ''}">${p.status}</span>` : ''}${p.nsn ? `<span class="tag ${glass ? 'tag--glass' : ''}">NATO NSN</span>` : ''}`;
   const card = (p) => `
     <a class="card rv" href="${url(p)}">
-      <div class="card__img"><div class="card__tags">${tags(p)}</div><img ${p.imageCover ? 'style="width:100%;height:100%;object-fit:cover;mix-blend-mode:normal"' : ''} src="${p.image}" alt="WIY ${p.name}" loading="lazy"></div>
+      <div class="card__img"><div class="card__tags">${tags(p)}</div><img ${p.imageCover ? 'style="width:100%;height:100%;object-fit:cover;mix-blend-mode:normal"' : ''} src="${p.image}" alt="QWI ${p.name}" loading="lazy"></div>
       <div class="card__body">
         <div class="card__name">${p.name}${I.arrow}</div>
         <div class="card__role">${p.role}</div>
@@ -298,7 +298,7 @@
     const p = bySlug(qs.get('p')) || bySlug('strila');
     const d = domains.find((x) => x.id === p.domain);
     body.dataset.domain = d.id;
-    document.title = `${p.name} — ${p.role} | WIY Drones`;
+    document.title = `${p.name} — ${p.role} | QWI Industries`;
     const studio = !p.hero || p.heroStudio;
     if (studio) document.getElementById('hdr')?.classList.add('on-light');
     const heroImg = p.hero || p.image;
@@ -307,7 +307,7 @@
 
     root.innerHTML = `
       <section class="phero ${studio ? 'phero--studio' : ''}">
-        <img src="${heroImg}" alt="WIY ${p.name}">
+        <img src="${heroImg}" alt="QWI ${p.name}">
         <div class="phero__body"><div class="container">
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${domUrl(d.id)}">${d.title}</a><span>/</span><span>${p.name}</span></nav>
           <div class="phero__tags">${tags(p, !studio)}</div>
@@ -371,12 +371,12 @@
       </section>
       <section class="section">
         <div class="container split split--rev">
-          <div class="split__media rv"><img src="assets/img/photo/gcs-osd.webp" alt="WIY ground control station interface" loading="lazy"></div>
+          <div class="split__media rv"><img src="assets/img/photo/gcs-osd.webp" alt="QWI ground control station interface" loading="lazy"></div>
           <div class="split__body rv rv-d1">
             <span class="kicker">Ground control station</span>
             <h2 class="t-h1">One platform. Total operational control.</h2>
             <p class="t-lead t-body">Purpose-built for STRILA combat operations: an antenna module and a protected control case with two monitors. Radar integration directs the interceptor automatically; OSD prompts show bearing, altitude and velocity in real time.</p>
-            <a class="more more--u" href="product.html?p=wiy-gcs">Discover WIY GCS ${I.arrow}</a>
+            <a class="more more--u" href="product.html?p=qwi-gcs">Discover QWI GCS ${I.arrow}</a>
           </div>
         </div>
       </section>` : ''}

@@ -924,7 +924,7 @@
         c.strokeStyle = ZONE[F.r].cap; c.lineWidth = 1.5; c.beginPath(); c.arc(p[0], p[1], 4 + e * 20, 0, Math.PI * 2); c.stroke();
         if (t < 0.12) { c.fillStyle = '#fff'; c.beginPath(); c.arc(p[0], p[1], 6 * (1 - t / 0.12) + 2, 0, Math.PI * 2); c.fill(); }
         c.globalAlpha = t < 0.7 ? 1 : (1 - t) / 0.3;
-        glyphLabel(c, F.r, `${F.r} · HIT`, p[0], p[1] - 14 - t * 10, ZONE[F.r].cap);
+        glyphLabel(c, F.r, `${F.r} · INTERCEPTED`, p[0], p[1] - 14 - t * 10, ZONE[F.r].cap);
       } else {
         c.globalAlpha = 1 - t; c.fillStyle = 'rgba(200,200,200,0.5)';
         c.beginPath(); c.arc(p[0], p[1], 2 + e * 6, 0, Math.PI * 2); c.fill();
@@ -1512,7 +1512,7 @@
     const tags = (p.status ? `<span class="tag${p.status === 'In service' ? ' tag--live' : ''}">${p.status}</span>` : '') + (p.nsn ? '<span class="tag">NATO NSN</span>' : '');
     const ech = el.dataset.ech.split(' ').map((r) => `<span><i class="ct-g ct-g--${r.toLowerCase()}"></i>${r} · ${ECH[r]}</span>`).join('');
     el.innerHTML = `<a class="card" href="product.html?p=${p.slug}">
-      <div class="card__img"><div class="card__tags">${tags}</div><img src="${p.image}" alt="WIY ${p.name}" loading="lazy"></div>
+      <div class="card__img"><div class="card__tags">${tags}</div><img src="${p.image}" alt="QWI ${p.name}" loading="lazy"></div>
       <div class="card__body">
         <div class="card__name">${p.name}${ARROW}</div>
         <div class="card__role">${p.role}</div>
