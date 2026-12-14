@@ -18,7 +18,8 @@
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 21h16"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
   };
-  const url = (p) => `product.html?p=${p.slug}`;
+  const url = (p) => (PAGE[p.slug] || `product.html?p=${p.slug}`);
+  const PAGE = { spys: 'spys.html' };   // products that already have their own page in the new style
   const domUrl = (id) => `products.html#${id}`;
   const esc = (s) => String(s).replace(/&(?!amp;)/g, '&amp;');
 
@@ -65,6 +66,7 @@
           </a>
           <ul class="menu">
             ${domains.map((d) => `<li data-mega><a class="menu__a" href="${domUrl(d.id)}" ${cur === d.id ? 'aria-current="page"' : ''}>${d.name}</a>${megaProducts(d)}</li>`).join('')}
+            <li><a class="menu__a" href="contour.html" ${body.dataset.page === 'contour' ? 'aria-current="page"' : ''}>CONTOUR</a></li>
           </ul>
           <div class="hdr__right">
             <ul class="menu"><li data-mega><a class="menu__a" href="company.html">Company</a>${company}</li></ul>
@@ -80,6 +82,7 @@
             ${byDomain(d.id).map((p) => `<li><a href="${url(p)}">${p.name}<span>${p.role}</span></a></li>`).join('')}
             <li><a href="${domUrl(d.id)}"><b>All ${d.title.toLowerCase()}</b></a></li>
           </ul></details>`).join('')}
+        <a href="contour.html">CONTOUR</a>
         <details><summary>Company${I.plus}</summary><ul>
           <li><a href="company.html">About us</a></li><li><a href="news.html">News</a></li>
           <li><a href="careers.html">Careers</a></li><li><a href="contacts.html">Contact</a></li>
@@ -142,6 +145,7 @@
             </div>
             <div><h4>Products</h4><ul>
               ${domains.map((d) => `<li><a href="${domUrl(d.id)}">${d.title}</a></li>`).join('')}
+              <li><a href="contour.html">CONTOUR</a></li>
               <li><a href="products.html">All products</a></li>
             </ul></div>
             <div><h4>Company</h4><ul>
@@ -164,7 +168,7 @@
           </div>
           <div class="ftr__bottom">
             <span>© ${new Date().getFullYear()} WIY Advanced Aerial Systems LLC. All rights reserved.</span>
-            <nav><a href="#">ISO certified</a><a href="#">NCAGE A44NJ</a><a href="#">Legal notice</a><a href="#">Privacy policy</a><a href="#">Terms</a></nav>
+            <nav><a href="company.html#credentials">ISO certified</a><a href="company.html#credentials">NCAGE A44NJ</a><a href="#">Legal notice</a><a href="#">Privacy policy</a><a href="#">Terms</a></nav>
           </div>
           <div class="ftr__mark" aria-hidden="true"><img src="assets/img/logo-qwi-white.svg" alt=""></div>
         </div>
@@ -295,6 +299,7 @@
 
   /* ---------- Product page ---------- */
   function product(root) {
+    if (PAGE[qs.get('p')]) { location.replace(PAGE[qs.get('p')]); return; }   // the old template is replaced by the product's own page
     const p = bySlug(qs.get('p')) || bySlug('strila');
     const d = domains.find((x) => x.id === p.domain);
     body.dataset.domain = d.id;
