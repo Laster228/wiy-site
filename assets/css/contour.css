@@ -430,3 +430,14 @@
 .ct-list { margin-top: 12px; border-top: 1px solid var(--line-inv); }
 .ct-list li { padding: 15px 0; border-bottom: 1px solid var(--line-inv); font-weight: 500; }
 .ct-duo__key .ct-list, .ct-duo__key .ct-list li { border-color: var(--line); }
+
+/* H4: who is who (QWI, CONTOUR, Mosaic) and the local index of the project sections */
+.ct-names { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
+.ct-names div { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.ct-names dt { font-weight: 600; }
+.ct-names dd { color: var(--gray-700); }
+.ct-names a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.ct-local { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 24px; font-size: 0.875rem; font-weight: 500; }
+.ct-local a { text-decoration: underline; text-underline-offset: 4px; }
+.ct-sim a.ct-sim__btn { display: inline-flex; align-items: center; text-decoration: none; }
+@media (max-width: 560px) { .ct-names div { grid-template-columns: minmax(0, 1fr); gap: 4px; } }

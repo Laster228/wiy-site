@@ -21,9 +21,11 @@
     </div></section>
     <section class="section pt-0"><div class="container">
       <div class="tabs" id="tabs" role="tablist" aria-label="Filter by domain"></div>
+      <p class="legend" id="status-legend"></p>
       <div id="catalog"></div>
       <section class="glossary" aria-labelledby="gl-h">
         <h2 class="kicker" id="gl-h">Terms used in the catalogue</h2>
+        <h3 class="glossary__h">Abbreviations</h3>
         <dl>
           <div><dt>cUAS</dt><dd>Counter-unmanned aircraft systems: interceptors that defeat hostile drones</dd></div>
           <div><dt>ISR</dt><dd>Intelligence, surveillance and reconnaissance</dd></div>
@@ -31,6 +33,8 @@
           <div><dt>NATO NSN</dt><dd>NATO Stock Number, a code assigned to an item in the NATO codification system</dd></div>
           <div><dt>NCAGE</dt><dd>NATO Commercial and Government Entity code of a supplier</dd></div>
         </dl>
+        <h3 class="glossary__h">Product status</h3>
+        <dl id="gl-status"></dl>
       </section>
     </div></section>
     <section class="banner">
@@ -39,7 +43,7 @@
         <span class="kicker on-dark">Special projects</span>
         <h2 class="t-display">Need a system built for your mission?</h2>
         <p class="t-lead" style="opacity:.85">Platform, payload, EW-resilient communications, software and ground stations — turnkey, to your specification.</p>
-        <a class="btn btn--light" href="#contact">Discuss your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+        <div class="btns"><a class="btn btn--light" href="#contact" data-topic="sales" data-product="custom">Discuss your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a><a class="btn btn--line-light" href="#contact" data-topic="docs">Request catalogue materials <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
       </div></div>
     </section>
     <div data-contact-section data-title="Request the product catalogue"></div>

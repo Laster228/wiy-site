@@ -462,3 +462,31 @@ h2{font:500 clamp(30px,3vw,44px)/1.1 var(--sans);letter-spacing:-.015em;text-wra
   .rel{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01s!important}}
+
+/* identity line + local navigation above the hero (sticky under the header) */
+.pbar{position:sticky;top:var(--header);z-index:15;display:flex;justify-content:space-between;align-items:center;gap:8px 32px;flex-wrap:wrap;padding:10px var(--pad);background:var(--white);border-bottom:1px solid var(--line);font:500 12px/18px var(--sans)}
+.pbar__id{display:flex;flex-wrap:wrap;align-items:center;gap:4px 0;min-width:0}
+.pbar__id > *{padding:0 12px;border-left:1px solid var(--line)}
+.pbar__id > *:first-child{padding-left:0;border-left:0}
+.pbar__id b{font-weight:600}
+.pbar__id span{color:var(--gray-700)}
+.pbar__id a,.pbar__nav a{text-decoration:underline;text-underline-offset:3px}
+.pbar__nav{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.pbar__nav a{white-space:nowrap;color:var(--gray-700)}
+.pbar__nav a[hidden]{display:none}
+@media (max-width:860px){.pbar{position:static}.pbar__nav{width:100%}}
+/* documents and support */
+.doc{display:grid;gap:6px;margin-top:32px;padding:20px 0;border-top:1px solid var(--black);border-bottom:1px solid var(--line)}
+.doc b{font:500 18px/26px var(--sans)}
+.doc span{font-size:14px;line-height:20px;color:var(--gray-500)}
+.doc:hover b{text-decoration:underline}
+.sup{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.sup > div{border-top:1px solid var(--black);padding-top:20px;display:grid;gap:10px;align-content:start}
+.sup h3{font:500 18px/26px var(--sans)}
+.sup p{font-size:14px;line-height:20px;color:var(--gray-700)}
+.sup a{font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.sec__head .lead a{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:860px){.sup{grid-template-columns:minmax(0,1fr)}}
+.cta__more{flex-basis:100%;font-size:14px;color:rgba(255,255,255,.7)}
+.cta__more a{color:var(--white);text-decoration:underline;text-underline-offset:3px}
+.pnews__kind{font:600 11px/16px var(--sans);letter-spacing:.08em;text-transform:uppercase}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500&family=Unbounded:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/qv.css?v=12141210">
+<link rel="stylesheet" href="assets/css/qv.css?v=12141408">
 </head>
 <body>
 
@@ -24,6 +24,10 @@
 <nav class="mnav" id="mnav" aria-label="Mobile" hidden></nav>
 
 <main>
+<div class="pbar">
+  <p class="pbar__id"><b>SPYS</b><span data-ident="spys"></span><span>by QWI Industries</span><span data-status="spys"></span><span data-updated="spys"></span></p>
+  <nav class="pbar__nav" aria-label="On this page"><a href="#overview">Overview</a><a href="#specifications">Specifications</a><a href="#documents">Documents</a><a href="#news">News</a><a href="#support">Support</a><a href="#contact">Contact</a></nav>
+</div>
 <section class="hero" id="hero" data-f="0" aria-label="SPYS interceptor">
   <div class="stage">
     <div class="prodview">
@@ -110,6 +114,15 @@
   </div>
 </section>
 
+<section class="sec" id="gallery" style="padding-left:0;padding-right:0">
+  <div class="gal">
+    <figure><img src="assets/img/spys/tv.webp" alt="SPYS, top view" width="1200" height="1200" loading="lazy"><figcaption>Top</figcaption></figure>
+    <figure><img src="assets/img/spys/brv.webp" alt="SPYS, three-quarter view" width="1200" height="1200" loading="lazy"><figcaption>Three-quarter</figcaption></figure>
+    <figure><img src="assets/img/spys/fv.webp" alt="SPYS, front view" width="1000" height="1000" loading="lazy"><figcaption>Front</figcaption></figure>
+    <figure><img src="assets/img/spys/rtv.webp" alt="SPYS, rear view" width="1000" height="1000" loading="lazy"><figcaption>Rear</figcaption></figure>
+  </div>
+</section>
+
 <section class="sec sec--dark" id="numbers">
   <div class="sec__in">
     <div class="nums">
@@ -117,25 +130,6 @@
       <div><b>45<small>km</small></b>Maximum flight range</div>
       <div><b>16<small>min</small></b>Flight time with payload</div>
       <div><b>55<small>m/s</small></b>Climb rate</div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="capabilities">
-  <div class="sec__in">
-    <div class="sec__head"><div><div class="kick">Capabilities</div><h2>Autonomous from launch to lock</h2></div>
-      <p class="lead">Seven technologies work as one chain. The operator confirms the mission and the hit; the system does the rest.</p></div>
-    <div class="caps">
-      <ol class="caps__list">
-        <li><i>01</i><div><h3>Automatic take-off</h3><p>Vertical launch after mission confirmation, no runway or catapult.</p></div></li>
-        <li><i>02</i><div><h3>Autonomous deployment to the interception sector</h3><p>The interceptor flies to the calculated sector without manual piloting.</p></div></li>
-        <li><i>03</i><div><h3>SkyMap integration</h3><p>Target data arrives from the common air picture.</p></div></li>
-        <li><i>04</i><div><h3>Remote control via internet</h3><p>The crew can operate away from the launch point.</p></div></li>
-        <li><i>05</i><div><h3>Sine Link beacon navigation</h3><p>Ground beacons keep navigation working where GPS is denied.</p></div></li>
-        <li><i>06</i><div><h3>Thermal terminal guidance</h3><p>The thermal channel takes over on the final approach.</p></div></li>
-        <li><i>07</i><div><h3>AI target recognition</h3><p>The system locks the target; the operator confirms the hit.</p></div></li>
-      </ol>
-      <div class="caps__pic"><img src="assets/img/spys/brv.webp" alt="SPYS interceptor, three-quarter view" width="1200" height="1200" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -183,32 +177,74 @@
   <div class="sec__in gcs">
     <div class="gcs__pic"><img src="assets/img/spys/gcs.webp" alt="Ground control station" width="763" height="754" loading="lazy"></div>
     <div>
-      <div class="kick" style="margin-bottom:20px">Ground control and support</div>
+      <div class="kick" style="margin-bottom:20px">Ground control</div>
       <h2>One station for every QWI system</h2>
       <div class="trio">
         <div><b>5 min</b>Deployment</div>
         <div><b>5 min</b>Munition loading</div>
         <div><b>5 min</b>Pack-up</div>
       </div>
-      <ul class="ticks">
-        <li>12-month warranty</li>
-        <li>Free training for three crew members</li>
-        <li>Service and technical support</li>
-      </ul>
     </div>
   </div>
 </section>
 
-<section class="sec" id="gallery" style="padding-left:0;padding-right:0">
-  <div class="gal">
-    <figure><img src="assets/img/spys/tv.webp" alt="SPYS, top view" width="1200" height="1200" loading="lazy"><figcaption>Top</figcaption></figure>
-    <figure><img src="assets/img/spys/brv.webp" alt="SPYS, three-quarter view" width="1200" height="1200" loading="lazy"><figcaption>Three-quarter</figcaption></figure>
-    <figure><img src="assets/img/spys/fv.webp" alt="SPYS, front view" width="1000" height="1000" loading="lazy"><figcaption>Front</figcaption></figure>
-    <figure><img src="assets/img/spys/rtv.webp" alt="SPYS, rear view" width="1000" height="1000" loading="lazy"><figcaption>Rear</figcaption></figure>
+<section class="sec" id="capabilities">
+  <div class="sec__in">
+    <div class="sec__head"><div><div class="kick">Capabilities</div><h2>Autonomous from launch to lock</h2></div>
+      <p class="lead">Seven technologies work as one chain. The operator confirms the mission and the hit; the system does the rest.</p></div>
+    <div class="caps">
+      <ol class="caps__list">
+        <li><i>01</i><div><h3>Automatic take-off</h3><p>Vertical launch after mission confirmation, no runway or catapult.</p></div></li>
+        <li><i>02</i><div><h3>Autonomous deployment to the interception sector</h3><p>The interceptor flies to the calculated sector without manual piloting.</p></div></li>
+        <li><i>03</i><div><h3>SkyMap integration</h3><p>Target data arrives from the common air picture.</p></div></li>
+        <li><i>04</i><div><h3>Remote control via internet</h3><p>The crew can operate away from the launch point.</p></div></li>
+        <li><i>05</i><div><h3>Sine Link beacon navigation</h3><p>Ground beacons keep navigation working where GPS is denied.</p></div></li>
+        <li><i>06</i><div><h3>Thermal terminal guidance</h3><p>The thermal channel takes over on the final approach.</p></div></li>
+        <li><i>07</i><div><h3>AI target recognition</h3><p>The system locks the target; the operator confirms the hit.</p></div></li>
+      </ol>
+      <div class="caps__pic"><img src="assets/img/spys/brv.webp" alt="SPYS interceptor, three-quarter view" width="1200" height="1200" loading="lazy"></div>
+    </div>
   </div>
 </section>
 
-<section class="sec" id="related" style="padding-top:0">
+<section class="sec sec--soft" id="documents">
+  <div class="sec__in two">
+    <div><div class="kick" style="margin-bottom:24px">Documents</div><h2>Materials you can pass on</h2></div>
+    <div class="body">
+      <p class="lead">Each document carries its own edition and date. They can differ from the date of this page and from the dates in the news.</p>
+      <a class="doc" href="contacts.html?topic=docs&amp;product=spys#contact"><b>SPYS tech sheet and brochure</b><span>On request. To check the edition of a document you already have, send us its title and date.</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="news" hidden>
+  <div class="sec__in">
+    <div class="sec__head"><div><div class="kick">Confirmed events</div><h2>SPYS in the news</h2></div></div>
+    <div class="pnews" id="pnews" data-product="spys"></div>
+  </div>
+</section>
+
+<section class="sec" id="support">
+  <div class="sec__in">
+    <div class="sec__head"><div><div class="kick">Support</div><h2>After delivery</h2></div>
+      <p class="lead">General terms for every QWI system are on the <a href="company.html#support">company page</a>.</p></div>
+    <div class="sup">
+      <div><h3>Warranty and service</h3><p>12-month warranty. Service and technical support.</p><a href="contacts.html?topic=support&amp;product=spys#contact">Technical support</a></div>
+      <div><h3>Crew training</h3><p>Free training for three crew members.</p><a href="contacts.html?topic=support&amp;product=spys#contact">Arrange training</a></div>
+      <div><h3>Documents</h3><p>Current editions and languages of the SPYS documents.</p><a href="contacts.html?topic=docs&amp;product=spys#contact">Request documents</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--dark" id="contact">
+  <div class="sec__in cta">
+    <div><div class="kick" style="margin-bottom:24px">Next step</div><h2>See how SPYS fits your air defence.</h2></div>
+    <div class="cta__act"><a class="btn btn--inv" href="contacts.html?topic=docs&amp;product=spys#contact">Request specifications</a><a class="btn btn--ghost" href="contacts.html?topic=sales&amp;product=spys#contact">Contact sales</a></div>
+    <p class="cta__more">Already using SPYS? <a href="contacts.html?topic=support&amp;product=spys#contact">Technical support</a> · <a href="contacts.html?topic=docs&amp;product=spys#contact">Check a document edition</a></p>
+  </div>
+</section>
+
+<section class="sec" id="related" >
   <div class="sec__in">
     <div class="sec__head"><div><div class="kick">Related products</div><h2>Other interceptors</h2></div></div>
     <div class="rel">
@@ -218,19 +254,6 @@
   </div>
 </section>
 
-<section class="sec" id="news" style="padding-top:0" hidden>
-  <div class="sec__in">
-    <div class="sec__head"><div><div class="kick">Product news</div><h2>SPYS in the news</h2></div></div>
-    <div class="pnews" id="pnews" data-product="spys"></div>
-  </div>
-</section>
-
-<section class="sec sec--dark" id="contact">
-  <div class="sec__in cta">
-    <div><div class="kick" style="margin-bottom:24px">Next step</div><h2>See how SPYS fits your air defence.</h2></div>
-    <div class="cta__act"><a class="btn btn--inv" href="contacts.html?topic=docs&amp;product=spys#contact">Request specifications</a><a class="btn btn--ghost" href="contacts.html?topic=sales&amp;product=spys#contact">Contact sales</a></div>
-  </div>
-</section>
 </main>
 
 <footer class="ftr">
@@ -241,7 +264,7 @@
 </footer>
 
 <script src="assets/js/data.js"></script>
-<script src="assets/js/spys-shell.js?v=12141210"></script>
-<script src="assets/js/spys.js?v=12141210"></script>
+<script src="assets/js/spys-shell.js?v=12141408"></script>
+<script src="assets/js/spys.js?v=12141408"></script>
 </body>
 </html>

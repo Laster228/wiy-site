@@ -28,20 +28,24 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mnav.hidden) { setOpen(false); burger.focus(); } });
   mnav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
 
-  // product status from the catalogue record
-  document.querySelectorAll('[data-status]').forEach((el) => {
-    const p = bySlug(el.dataset.status);
-    if (p && p.status) el.textContent = p.status;
+  // identity line: category and role, status and page date from the catalogue record; empty values stay hidden
+  const fill = (attr, f) => document.querySelectorAll(`[data-${attr}]`).forEach((el) => {
+    const p = bySlug(el.dataset[attr]); const v = p && f(p);
+    if (v) el.textContent = v; else el.hidden = true;
   });
+  fill('status', (p) => p.status);
+  fill('ident', (p) => `${(domains.find((d) => d.id === p.domain) || {}).title} · ${p.role}`);
+  fill('updated', (p) => p.updated && `Page updated ${p.updated}`);
 
   // product news: items from the shared feed tagged with this product (never copied by hand)
   const pn = $('pnews');
   if (pn) {
     const items = (window.WIY.news || []).filter((n) => n.product === pn.dataset.product);
     pn.innerHTML = items.map((n) => `<article>
-      <img src="${n.image}" alt="" loading="lazy"><time>${n.date} · ${n.source}</time><h3>${n.title}</h3>
+      <img src="${n.image}" alt="" loading="lazy">${(window.WIY.newsKinds || {})[n.kind] ? `<span class="pnews__kind">${window.WIY.newsKinds[n.kind]}</span>` : ''}<time>${n.date} · ${n.source}</time><h3>${n.title}</h3>
       ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener">Read at ${n.source}</a>` : ''}</article>`).join('');
     pn.closest('section').hidden = !items.length;
+    document.querySelectorAll('.pbar__nav a[href="#news"]').forEach((a) => { a.hidden = !items.length; });
   }
 
   // footer: same links and official contacts as the shared footer

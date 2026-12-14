@@ -61,7 +61,7 @@
           <rect class="ct-scan" x="0" y="-10" width="2" height="98"/>
         </svg>
         <!-- endorsement: CONTOUR is the interceptor (tactical) layer of Mosaic -->
-        <p class="ct-part">Interceptors<i aria-hidden="true"></i>Part of <b>Mosaic</b></p>
+        <p class="ct-part">Interceptors<i aria-hidden="true"></i>Part of <b>Mosaic</b><i aria-hidden="true"></i>By <b>QWI Industries</b></p>
       </div>
 
       <div class="ct-hud">
@@ -77,7 +77,7 @@
       </nav>
       <!-- scale bar above the zoom control -->
       <div class="ct-tools">
-        <div class="ct-sim"><span class="ct-sim__note">Illustrative simulation · not live data</span><button class="ct-sim__btn" type="button" id="ct-sim" aria-pressed="false">Pause simulation</button></div>
+        <div class="ct-sim"><span class="ct-sim__note">Illustrative simulation · not live data</span><button class="ct-sim__btn" type="button" id="ct-sim" aria-pressed="false">Pause simulation</button><a class="ct-sim__btn" href="#about">About QWI</a></div>
         <div class="ct-hud__scale" aria-hidden="true"><i id="ct-scale-bar"></i><span>0</span><span id="ct-scale-lbl">50 km</span></div>
         <div class="ct-zoom" role="group" aria-label="Map zoom">
           <button class="ct-zoom__btn" type="button" id="ct-zoom-out" aria-label="Zoom out">−</button>
@@ -107,6 +107,46 @@
       </div>
     </section>
 
+    <!-- H2 + H3 — who stands behind the project, and the whole portfolio -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="split" style="align-items:start">
+          <div class="split__body rv">
+            <span class="kicker">QWI Industries</span>
+            <h2 class="t-h1">Unmanned systems, engineered in Ukraine</h2>
+            <p class="t-lead t-body">QWI Industries develops and manufactures interceptor, reconnaissance and strike UAVs, ground control stations and related systems. Our platforms operate on the front line every day, solving real tasks for units of Ukraine’s Defence Forces.</p>
+            <ul class="facts">
+              <li><b>Group</b><a href="company.html#names">Part of the Quantum Systems Group</a></li>
+              <li><b>A44NJ</b><a href="company.html#credentials">NCAGE supplier code</a></li>
+              <li><b>15,000</b><a href="news.html?cat=group">STRILA interceptors contracted for Ukraine · Mar 2026, Quantum Systems</a></li>
+            </ul>
+            <a class="more more--u mt-s" href="company.html">About the company <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="split__media rv rv-d1"><img src="assets/img/photo/strila-crates.webp" alt="STRILA interceptors in production crates" loading="lazy"></div>
+        </div>
+        <div class="doms mt-l" id="home-domains" aria-label="Product categories"></div>
+      </div>
+    </section>
+
+    <!-- H4 — QWI, CONTOUR, Mosaic: who is who; H5 — local index of the project sections below -->
+    <section class="section ct-statement" id="contour">
+      <div class="container statement">
+        <span class="kicker rv">What is CONTOUR</span>
+        <div>
+          <p class="statement__text rv">CONTOUR is QWI’s layered air defence system. It decides <em>how, when and with which interceptor</em> to engage — and links every layer into <em>one connected shield.</em></p>
+          <dl class="ct-names rv">
+            <div><dt>QWI Industries</dt><dd>The company that develops CONTOUR and the interceptors. <a href="company.html#names">Company details</a></dd></div>
+            <div><dt>CONTOUR</dt><dd>QWI’s layered air defence system: the interceptor layer.</dd></div>
+            <div><dt>Mosaic UXS</dt><dd>Builds the air picture. CONTOUR acts on it.</dd></div>
+          </dl>
+          <nav class="ct-local rv" aria-label="About CONTOUR"><a href="#layers">Echelons</a><a href="#effectors">Effectors</a><a href="#platforms">Launch platforms</a><a href="#mosaic">Mosaic UXS</a><a href="#integration">Integration</a></nav>
+          <div class="btns mt-l rv rv-d1">
+            <a class="btn btn--line" href="#contact">Request a briefing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- LAYERS — L / M / S depth columns: straight under the hero, it explains the rings on the map -->
     <section class="section bg-black" id="layers">
       <div class="container">
@@ -158,19 +198,6 @@
           <span><b>Any platform, any echelon.</b> Every layer launches from ground, airborne, naval or hand-held platforms.</span>
           <span class="ct-anyplat__go">Launch platforms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
         </a>
-      </div>
-    </section>
-
-    <!-- STATEMENT -->
-    <section class="section ct-statement">
-      <div class="container statement">
-        <span class="kicker rv">What is CONTOUR</span>
-        <div>
-          <p class="statement__text rv">CONTOUR is QWI’s layered air defence system. It decides <em>how, when and with which interceptor</em> to engage — and links every layer into <em>one connected shield.</em></p>
-          <div class="btns mt-l rv rv-d1">
-            <a class="btn btn--line" href="#contact">Request a briefing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -283,7 +310,7 @@
     </section>
 
     <!-- CLOSED LOOP -->
-    <section class="section">
+    <section class="section" id="integration">
       <div class="container">
         <div class="head">
           <div class="head__l"><span class="kicker">Integration</span><h2 class="t-h1">From detection to result, in one closed loop.</h2></div>
@@ -301,46 +328,42 @@
       </div>
     </section>
 
-    <!-- trust: numbers, partners, group (moved from the former home page) -->
-    <section class="section bg-black">
-      <div class="container">
-        <div class="head"><div class="head__l"><span class="kicker">QWI in numbers</span><h2 class="t-h1">Built for the scale of modern air war</h2></div></div>
-        <div class="numbers">
-          <div class="rv"><strong>15,000</strong><span>STRILA interceptors contracted for Ukraine’s Security and Defence Forces</span></div>
-          <div class="rv rv-d1"><strong data-field="spys:Maximum speed">600 km/h</strong><span>Top speed of SPYS — Ukraine’s fastest interceptor</span></div>
-          <div class="rv rv-d2"><strong>6,000 m</strong><span>Interception altitude of the STRILA family</span></div>
-          <div class="rv rv-d3"><strong>A44NJ</strong><span>Verified NATO supplier — NCAGE code, NSN-codified products</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="container">
-        <div class="head"><div class="head__l"><span class="kicker">Trusted by</span><h2 class="t-h2">Partners across the defence sector</h2></div></div>
-        <div class="logos">
-          <div>Ministry of Defence of Ukraine</div>
-          <div>Special Operations Forces</div>
-          <div>Defence Intelligence of Ukraine</div>
-          <div>Defence Procurement Agency</div>
-          <div>State Special Communications Service</div>
-          <div><img src="assets/img/united24.png" alt="UNITED24" loading="lazy"></div>
-          <div><img src="assets/img/brave1.svg" alt="BRAVE1" loading="lazy"></div>
-          <div><img src="assets/img/army-of-drones.png" alt="Army of Drones" loading="lazy" style="height:60px"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="banner">
-      <img src="assets/img/photo/clouds.webp" alt="" loading="lazy">
-      <div class="container"><div class="banner__body">
-        <span class="kicker on-dark">Quantum Systems Group</span>
-        <h2 class="t-display">Part of a European leader in unmanned systems</h2>
-        <p class="t-lead" style="opacity:.85">QWI brings Ukrainian battlefield experience into the Quantum Systems Group — together scaling interceptor production for Ukraine and Allied air defence.</p>
-        <a class="btn btn--light" href="https://quantum-systems.com" target="_blank" rel="noopener">quantum-systems.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
-      </div></div>
-    </section>
-
-    <div data-contact-section data-title="Request a CONTOUR briefing"></div>
+    <!-- H7 — corporate link and partners, each kind of relationship labelled -->
+    <section class="section" id="group">
+      <div class="container">
+        <div class="head"><div class="head__l"><span class="kicker">Group and partners</span><h2 class="t-h1">Part of the Quantum Systems Group</h2></div>
+          <p class="t-body">QWI brings Ukrainian battlefield experience into the Quantum Systems Group — together scaling interceptor production for Ukraine and Allied air defence. <a class="more more--u" href="company.html#names">Brands and legal entities <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></p></div>
+        <div class="partners rv">
+          <div><span class="kicker">Group</span><p class="t-h3 mt-s"><a href="https://quantum-systems.com" target="_blank" rel="noopener">Quantum Systems Group</a></p></div>
+        </div>
+        <p class="t-body mt-l">We supply under state contracts, directly to units of the Defence Forces, and via foundations and volunteer organisations.</p>
+        <h3 class="kicker mt-l">State bodies</h3>
+        <div class="logos logos--sm">
+          <div>Ministry of Defence of Ukraine</div>
+          <div>Special Operations Forces</div>
+          <div>Defence Intelligence of Ukraine</div>
+          <div>Defence Procurement Agency</div>
+          <div>State Special Communications Service</div>
+        </div>
+        <h3 class="kicker mt-l">Programmes and platforms</h3>
+        <div class="logos logos--sm">
+          <div><img src="assets/img/united24.png" alt="" loading="lazy"><span>UNITED24</span></div>
+          <div><img src="assets/img/brave1.svg" alt="" loading="lazy"><span>BRAVE1</span></div>
+          <div><img src="assets/img/army-of-drones.png" alt="" loading="lazy" style="height:48px"><span>Army of Drones</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H8 — latest dated publications, with who published them -->
+    <section class="section bg-gray" id="latest">
+      <div class="container">
+        <div class="head"><div class="head__l"><span class="kicker">Latest</span><h2 class="t-h2">News and announcements</h2></div>
+          <a class="more more--u" href="news.html">All news <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
+        <div class="news" id="home-news"></div>
+      </div>
+    </section>
+
+    <div data-contact-section data-exits data-title="Request a CONTOUR briefing"></div>
   </main>
 
   <div id="site-footer"></div>

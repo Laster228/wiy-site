@@ -26,7 +26,31 @@ WIY.org = {
   social: [],                                      // TODO: official profiles — [{ name: 'LinkedIn', url: '…' }]
   docs: { legal: null, privacy: null, terms: null },   // TODO: approved documents (URLs)
   formEndpoint: null,                              // TODO: backend; until then the form runs a local mock
+  /*
+   * Names a visitor meets on the site, in documents and in the news (Company → Brands and legal entities).
+   * Only what is already stated on the site or in the linked publication; the relationship between the
+   * names is for the owner to confirm (knowledge/backlog.md).
+   */
+  names: [
+    { name: 'QWI Industries', role: 'Public brand', seen: 'This website, product pages, new materials' },
+    { name: 'WIY Drones', role: 'Earlier public brand', seen: 'Earlier news, documents and the former website',
+      source: { label: 'WIY Drones · Mar 2026', href: 'news.html?cat=products' } },
+    { name: 'WIY Advanced Aerial Systems LLC', role: 'Legal entity named in the copyright notice and the NCAGE record', seen: 'Copyright notice, supplier registration',
+      source: { label: 'NCAGE A44NJ', href: 'company.html#credentials' } },   // TODO: owner to confirm
+    { name: 'Quantum WIY Industries', role: 'Joint venture of Quantum Systems and WIY Drones', seen: 'Media coverage, group announcements',
+      source: { label: 'Build with Ukraine · Aug 2026', href: 'news.html?cat=media' } },
+    { name: 'Quantum Systems Group', role: 'Group', seen: 'Group announcements', source: { label: 'quantum-systems.com', href: 'https://quantum-systems.com' } },
+  ],
 };
+
+/* Product status tags (catalogue legend and glossary). TODO: owner to confirm the definitions. */
+WIY.statuses = [
+  ['In service', 'Delivered to and operated by units.'],
+  ['Combat testing', 'Delivered in a limited batch for testing in combat conditions.'],
+  ['In development', 'Not yet in serial delivery. Specifications may change.'],
+];
+/* Who published a news item: own statement, group announcement or media coverage */
+WIY.newsKinds = { own: 'QWI news', group: 'Group announcement', media: 'Media coverage' };
 
 WIY.domains = [
   {
@@ -79,7 +103,7 @@ WIY.products = [
     slug: 'spys', name: 'SPYS', domain: 'cuas', role: 'Jet-target interceptor',
     headline: 'Ukraine’s fastest interceptor',
     tagline: 'A high-speed interceptor UAV designed to neutralise jet-powered Shahed-type drones and other manoeuvring aerial targets.',
-    status: 'Combat testing',
+    status: 'Combat testing', updated: '14 Dec 2026',
     image: 'assets/img/spys.webp',
     hero: 'assets/img/photo/spys-front.webp', heroStudio: true,
     kpis: [['600', 'km/h', 'Maximum speed'], ['250', 'km/h', 'Cruise speed'], ['12', 'km', 'Engagement range'], ['300', 'g', 'Warhead']],
@@ -219,10 +243,10 @@ WIY.byDomain = (id) => WIY.products.filter((p) => p.domain === id);
 
 // cats: products · company · group (Quantum Systems Group) · media (coverage by independent media) · events
 WIY.news = [
-  { date: '04 Oct 2026', title: 'German Chancellor Merz announces interceptor-drone package produced by Quantum Systems during Ukraine visit', image: 'assets/img/photo/news-merz.webp', source: 'Quantum Systems', cats: ['group'] },
-  { date: 'Aug 2026', title: 'Quantum WIY Industries: Quantum Systems and WIY Drones form joint venture to scale air-defence interceptors', image: 'assets/img/photo/news-qs-wiy-dusk.webp', source: 'Build with Ukraine', cats: ['company', 'media'] },
-  { date: 'Jul 2026', title: 'First batch of 50 SPYS interceptors delivered to the Defence Forces for combat testing', image: 'assets/img/photo/spys-front.webp', source: 'WIY Drones', cats: ['products'], product: 'spys' },
-  { date: 'Jul 2026', title: 'Quantum Systems selected as founding member of the EU–Ukraine Drone Alliance', image: 'assets/img/photo/news-eu-ua.webp', source: 'Quantum Systems', cats: ['group'] },
-  { date: 'Mar 2026', title: '15,000 STRILA interceptors for Ukraine’s Security and Defence Forces, financed by Germany', image: 'assets/img/photo/news-strila-snow.webp', source: 'Quantum Systems', cats: ['products', 'group'], product: 'strila' },
-  { date: 'Mar 2026', title: '“Moving towards an autonomous interceptor”: WIY upgrades STRILA', image: 'assets/img/photo/strila-black.webp', source: 'WIY Drones', cats: ['products'], product: 'strila' },
+  { date: '04 Oct 2026', title: 'German Chancellor Merz announces interceptor-drone package produced by Quantum Systems during Ukraine visit', image: 'assets/img/photo/news-merz.webp', source: 'Quantum Systems', cats: ['group'], kind: 'group' },
+  { date: 'Aug 2026', title: 'Quantum WIY Industries: Quantum Systems and WIY Drones form joint venture to scale air-defence interceptors', image: 'assets/img/photo/news-qs-wiy-dusk.webp', source: 'Build with Ukraine', cats: ['company', 'media'], kind: 'media' },
+  { date: 'Jul 2026', title: 'First batch of 50 SPYS interceptors delivered to the Defence Forces for combat testing', image: 'assets/img/photo/spys-front.webp', source: 'WIY Drones', cats: ['products'], kind: 'own', product: 'spys' },
+  { date: 'Jul 2026', title: 'Quantum Systems selected as founding member of the EU–Ukraine Drone Alliance', image: 'assets/img/photo/news-eu-ua.webp', source: 'Quantum Systems', cats: ['group'], kind: 'group' },
+  { date: 'Mar 2026', title: '15,000 STRILA interceptors for Ukraine’s Security and Defence Forces, financed by Germany', image: 'assets/img/photo/news-strila-snow.webp', source: 'Quantum Systems', cats: ['products', 'group'], kind: 'group', product: 'strila' },
+  { date: 'Mar 2026', title: '“Moving towards an autonomous interceptor”: WIY upgrades STRILA', image: 'assets/img/photo/strila-black.webp', source: 'WIY Drones', cats: ['products'], kind: 'own', product: 'strila' },
 ];

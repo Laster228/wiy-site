@@ -551,3 +551,68 @@ html.is-nav-open { overflow: hidden; }
 .hdr.on-light:not(.is-solid) { color: var(--black); }
 .hdr.on-light:not(.is-solid) .logo-l { display: none; }
 .hdr.on-light:not(.is-solid) .logo-d { display: block; }
+
+/* ---------- Page structure (PAGE_BLOCKS 2026-12-14) ---------- */
+/* product identity line under the name; NSN as a codification mark, never a stage */
+.phero__id { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 8px 0 16px; font-size: 0.8125rem; font-weight: 500; opacity: 0.8; }
+.phero__id i { width: 1px; height: 12px; background: currentColor; opacity: 0.4; }
+.phero__id a { text-decoration: underline; text-underline-offset: 3px; }
+.tag--doc { background: transparent; border-style: dashed; font-family: var(--mono, monospace); letter-spacing: 0.06em; }
+.tag--doc.tag--glass { background: transparent; }
+.post__kind { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+/* catalogue legend */
+.legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: -8px 0 40px; font-size: 0.8125rem; color: var(--gray-500); }
+.legend b { color: var(--black); font-weight: 600; margin-right: 4px; }
+.legend .tag { height: 20px; padding: 0 6px; margin-right: 6px; }
+.legend a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.glossary__h { margin-top: 28px; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); }
+.glossary div { grid-template-columns: 128px minmax(0, 1fr); }
+/* home: company facts and the four categories */
+.facts { margin-top: 28px; border-top: 1px solid var(--line); }
+.facts li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 0.9375rem; }
+.facts b { font-weight: 600; }
+.facts a:hover { text-decoration: underline; }
+.doms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (min-width: 900px) { .doms { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.dom { display: grid; gap: 14px; align-content: start; }
+.dom__img { aspect-ratio: 4 / 3; overflow: hidden; background: var(--gray-100, #f2f2f2); }
+.dom__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.dom:hover .dom__img img { transform: scale(1.03); }
+.dom__body { display: grid; gap: 4px; }
+.dom__body b { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; font-weight: 500; }
+.dom__body b svg { width: 16px; height: 16px; }
+.dom__body > span:last-child { font-size: 0.8125rem; color: var(--gray-500); }
+/* group, joint venture and partners: each relationship labelled */
+.partners { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 24px; }
+@media (min-width: 800px) { .partners { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.partners > div { border-top: 1px solid var(--line); padding-top: 20px; display: grid; gap: 8px; align-content: start; }
+.partners > div > span:last-child { font-size: 0.875rem; color: var(--gray-500); }
+.partners a { text-decoration: underline; text-underline-offset: 3px; }
+.logos--sm > div { min-height: 96px; gap: 8px; }
+.logos--sm > div > span { font-size: 0.75rem; color: var(--gray-500); }
+h3.kicker { display: block; margin-bottom: 16px; }
+/* Company: quick links, names table, records */
+.quick { border-bottom: 1px solid var(--line); }
+.quick .container { display: flex; gap: 8px 28px; flex-wrap: wrap; padding-block: 18px; font-size: 0.875rem; font-weight: 500; }
+.quick a { text-decoration: underline; text-underline-offset: 4px; }
+.names-wrap { overflow-x: auto; }
+.names { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 0.9375rem; }
+.names th, .names td { text-align: left; vertical-align: top; padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); }
+.names thead th { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-500); }
+.names tbody th { font-weight: 600; }
+.names td { color: var(--gray-700); }
+.names a { color: var(--black); text-decoration: underline; text-underline-offset: 3px; }
+.recs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 800px) { .recs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.rec { display: grid; gap: 12px; align-content: start; padding: 28px; border: 1px solid var(--line); }
+.rec h3 { font-size: 1.25rem; font-weight: 500; }
+.rec dl { display: grid; gap: 6px; font-size: 0.875rem; }
+.rec dl div { display: grid; grid-template-columns: 80px minmax(0, 1fr); gap: 12px; }
+.rec dt { color: var(--gray-500); }
+.rec p { font-size: 0.875rem; color: var(--gray-700); }
+/* contact: helper lines */
+.contact__hint { margin-top: 24px; }
+.contact__exits { margin-top: 24px; font-size: 0.875rem; color: rgba(255,255,255,.7); }
+.contact__exits a, .org-req__note a { text-decoration: underline; text-underline-offset: 3px; }
+.org-req__note { margin-top: 20px; }
+@media (max-width: 640px) { .names { min-width: 0; } .names thead { display: none; } .names tr, .names th, .names td { display: block; } .names tr { padding: 16px 0; border-bottom: 1px solid var(--line); } .names th, .names td { padding: 2px 0; border: 0; } .names td::before { content: attr(data-label) " · "; color: var(--gray-500); font-size: 0.8125rem; } }

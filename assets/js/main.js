@@ -184,6 +184,8 @@
   const TOPICS = {
     sales: { t: 'Sales enquiry', kicker: 'Talk to sales', org: true, product: true,
       lead: 'Leave your details and a short description of your request. Our sales team will reply with the product catalogue, a recommended configuration and next steps.' },
+    official: { t: 'Official correspondence / verification', kicker: 'Official correspondence', org: true, product: false,
+      lead: 'Request a written confirmation of company details or documents, or check that a message really comes from QWI.' },
     docs: { t: 'Product documentation', kicker: 'Documentation', org: true, product: true,
       lead: 'Tell us which system and which materials you need. Documents are shared after we verify your organisation.' },
     support: { t: 'Technical support / warranty', kicker: 'Support', org: false, product: true,
@@ -195,10 +197,19 @@
     other: { t: 'Other', kicker: 'Get in contact', org: false, product: false,
       lead: 'Leave your details and a short description of your request.' },
   };
-  const NO_SECRETS = 'Do not submit classified, operationally sensitive or restricted information through this form.';
+  const NO_SECRETS = `Do not submit classified, operationally sensitive or restricted information through this form. If you need to share such information, first ask us for an appropriate channel.${org.docs.privacy ? ` <a href="${org.docs.privacy}">Privacy policy</a>` : ''}`;
 
   function contact(el) {
     const topic = TOPICS[qs.get('topic')] ? qs.get('topic') : (TOPICS[el.dataset.topic] ? el.dataset.topic : 'sales');
+    // a job applicant sees what to send, not the commercial channels and supplier details
+    const info = el.dataset.topic === 'careers'
+      ? `<p class="t-body contact__hint">Tell us about your experience, the area you would like to work in and where you are based. A link to your CV, portfolio or profile is welcome. Do not send copies of personal documents.</p>`
+      : `<dl>
+              ${org.contacts.filter((c) => c.id !== 'phone').map((c) => `<div><dt>${c.label}</dt><dd><a href="${c.href}">${c.value}</a></dd></div>`).join('')}
+              <div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div>
+            </dl>
+            <div class="verify">${I.shield}<span>Due to wartime conditions we verify every party we engage with. For sales and documentation requests, please introduce your organisation.</span></div>
+            ${el.dataset.exits === undefined ? '' : `<p class="contact__exits">Not about this topic? <a href="company.html#names">Company details</a> · <a href="contacts.html?topic=support#contact">Technical support</a></p>`}`;
     el.outerHTML = `
       <section class="section bg-black" id="contact">
         <div class="container contact">
@@ -206,11 +217,7 @@
             <span class="kicker" data-topic-kicker>${TOPICS[topic].kicker}</span>
             <h2 class="t-h1">${el.dataset.title || 'Get in contact'}</h2>
             <p class="t-lead t-body" data-topic-lead>${TOPICS[topic].lead}</p>
-            <dl>
-              ${org.contacts.filter((c) => c.id !== 'phone').map((c) => `<div><dt>${c.label}</dt><dd><a href="${c.href}">${c.value}</a></dd></div>`).join('')}
-              <div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div>
-            </dl>
-            <div class="verify">${I.shield}<span>Due to wartime conditions we verify every party we engage with. For sales and documentation requests, please introduce your organisation.</span></div>
+            ${info}
           </div>
           <form class="form" data-contact method="post" action="#contact" novalidate>
             <div class="form form__fields">
@@ -291,7 +298,10 @@
   }
 
   /* ---------- Components ---------- */
-  const tags = (p, glass) => `${p.status ? `<span class="tag ${glass ? 'tag--glass' : ''} ${p.status === 'In service' ? 'tag--live' : ''}">${p.status}</span>` : ''}${p.nsn ? `<span class="tag ${glass ? 'tag--glass' : ''}">NATO NSN</span>` : ''}`;
+  // status = stage of the product; NSN = a codification mark, styled differently so it never reads as a stage
+  const statusNote = (s) => (WIY.statuses.find(([k]) => k === s) || [])[1] || '';
+  const tags = (p, glass) => `${p.status ? `<span class="tag ${glass ? 'tag--glass' : ''} ${p.status === 'In service' ? 'tag--live' : ''}" title="Status: ${statusNote(p.status)}">${p.status}</span>` : ''}${p.nsn ? `<span class="tag tag--doc ${glass ? 'tag--glass' : ''}" title="Has a NATO Stock Number (codification mark, not a stage)">NSN</span>` : ''}`;
+  const kindOf = (n) => WIY.newsKinds[n.kind] || '';
   const card = (p) => `
     <a class="card rv" href="${url(p)}">
       <div class="card__img"><div class="card__tags">${tags(p)}</div><img ${p.imageCover ? 'style="width:100%;height:100%;object-fit:cover;mix-blend-mode:normal"' : ''} src="${p.image}" alt="QWI ${p.name}" loading="lazy"></div>
@@ -305,6 +315,7 @@
   const post = (n) => {
     const inner = `
       <div class="post__img"><img src="${n.image}" alt="" loading="lazy"></div>
+      ${kindOf(n) ? `<span class="post__kind">${kindOf(n)}</span>` : ''}
       <time>${n.date} · ${n.source}</time>
       <h3>${n.title}</h3>`;
     return n.url
@@ -408,7 +419,13 @@
     if (studio) document.getElementById('hdr')?.classList.add('on-light');
     const heroImg = p.hero || p.image;
     const related = products.filter((x) => x.domain === p.domain && x.slug !== p.slug);
-    const sections = [['overview', 'Overview'], ['capabilities', 'Capabilities'], ...(p.flagship ? [['mission', 'Mission profile']] : []), ['specs', 'Specifications']];
+    const main = p.variantOf && bySlug(p.variantOf);   // a variant links to its main record; dates, status and documents are its own
+    const pnews = news.filter((n) => n.product === p.slug);
+    const sections = [['overview', 'Overview'], ['capabilities', 'Capabilities'], ...(p.flagship ? [['mission', 'Mission profile']] : []), ['specs', 'Specifications'],
+      ['documents', 'Documents'], ...(pnews.length ? [['product-news', 'News']] : []), ['support', 'Support']];
+    // identity line: category always; status and page date only when known
+    const ident = [`${d.title} · ${p.role}`, `by ${org.brand}`, main ? `Variant of <a href="${url(main)}">${main.name}</a>` : '',
+      p.updated ? `Page updated ${p.updated}` : ''].filter(Boolean);
 
     root.innerHTML = `
       <section class="phero ${studio ? 'phero--studio' : ''}">
@@ -417,6 +434,7 @@
           <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${domUrl(d.id)}">${d.title}</a><span>/</span><span>${p.name}</span></nav>
           <div class="phero__tags">${tags(p, !studio)}</div>
           <h1 class="t-hero">${p.name}</h1>
+          <p class="phero__id">${ident.join('<i aria-hidden="true"></i>')}</p>
           <p class="t-h3" style="font-weight:400;max-width:24ch">${p.headline}</p>
         </div></div>
       </section>
@@ -486,38 +504,59 @@
         </div>
       </section>` : ''}
 
-      ${p.gallery ? `<section class="section pt-0"><div class="container gallery">${p.gallery.map((g) => `<figure class="rv"><img src="${g}" alt="" loading="lazy"></figure>`).join('')}</div></section>` : ''}
+      ${p.gallery && p.gallery.length > 1 ? `<section class="section pt-0"><div class="container gallery">${p.gallery.map((g) => `<figure class="rv"><img src="${g}" alt="" loading="lazy"></figure>`).join('')}</div></section>` : ''}
 
       <section class="section bg-gray" id="specs">
         <div class="container specs">
           <div class="rv">
             <span class="kicker">Technical specification</span>
             <h2 class="t-h1 mt-s">${p.name} at a glance</h2>
-            <div class="dl">
-              ${(p.docs || []).map((x) => `<a href="${x.url}" download><b>${x.title}</b><span>${x.format} ${I.download}</span></a>`).join('')}
-              <a href="#contact" data-topic="docs" data-product="${p.slug}"><b>Request the ${p.name} tech sheet and brochure</b><span>On request ${I.arrow}</span></a>
-            </div>
           </div>
           <dl class="spec-table rv rv-d1">${p.specs.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
         </div>
       </section>
 
-      ${news.some((n) => n.product === p.slug) ? `
-      <section class="section" id="product-news">
+      <section class="section" id="documents">
+        <div class="container split" style="align-items:start">
+          <div class="split__body"><span class="kicker">Documents</span><h2 class="t-h2">Materials you can pass on</h2>
+            <p class="t-body">Each document carries its own edition and date. They may differ from the date of this page and of the news below.</p></div>
+          <div class="dl">
+            ${(p.docs || []).map((x) => `<a href="${x.url}" download><b>${x.title}</b><span>${[x.format, x.lang, x.edition, x.date, x.access].filter(Boolean).join(' · ')} ${I.download}</span></a>`).join('')}
+            <a href="#contact" data-topic="docs" data-product="${p.slug}"><b>${(p.docs || []).length ? 'Ask about another edition or language' : `Request the ${p.name} tech sheet and brochure`}</b><span>On request ${I.arrow}</span></a>
+          </div>
+        </div>
+      </section>
+
+      ${pnews.length ? `
+      <section class="section pt-0" id="product-news">
         <div class="container">
-          <div class="head"><div class="head__l"><span class="kicker">Product news</span><h2 class="t-h2">${p.name} in the news</h2></div></div>
-          <div class="news">${news.filter((n) => n.product === p.slug).map(post).join('')}</div>
+          <div class="head"><div class="head__l"><span class="kicker">Confirmed events</span><h2 class="t-h2">${p.name} in the news</h2></div></div>
+          <div class="news">${pnews.map(post).join('')}</div>
         </div>
       </section>` : ''}
 
-      ${related.length ? `
+      <section class="section bg-gray" id="support">
+        <div class="container split" style="align-items:start">
+          <div class="split__body"><span class="kicker">Support</span><h2 class="t-h2">After delivery</h2></div>
+          <div class="t-body">
+            <p>Warranty, crew training and software updates for ${p.name} follow QWI’s general support terms.</p>
+            <p class="mt-s"><a class="more more--u" href="company.html#support">General support terms ${I.arrow}</a></p>
+            <p class="mt-s"><a class="more more--u" href="#contact" data-topic="support" data-product="${p.slug}">Contact technical support ${I.arrow}</a></p>
+          </div>
+        </div>
+      </section>
+
+`;
+    const more = document.getElementById('product-more');
+    if (more) more.innerHTML = related.length ? `
       <section class="section" data-rail>
         <div class="container">
           <div class="head"><div class="head__l"><span class="kicker">${d.name}</span><h2 class="t-h2">Explore more ${d.title.toLowerCase()} systems</h2></div>
             <div class="rail-ctrl"><button data-dir="-1" aria-label="Previous">${I.left}</button><button data-dir="1" aria-label="Next">${I.arrow}</button></div></div>
           <div class="rail">${related.map(card).join('')}</div>
         </div>
-      </section>` : ''}`;
+      </section>` : `
+      <section class="section"><div class="container"><a class="more more--u" href="products.html">Back to all products ${I.arrow}</a></div></section>`;
 
     const sel = document.querySelector('#f6'); if (sel) sel.value = p.slug;
   }
@@ -564,13 +603,41 @@
   if (el('home-products')) el('home-products').innerHTML = products.filter((p) => p.domain !== 'gcs').map(card).join('');
   if (el('home-news')) el('home-news').innerHTML = news.slice(0, 3).map(post).join('');
   if (el('news-list')) newsPage(el('news-list'), el('news-tabs'), el('news-empty'));
-  if (el('org-contacts')) {   // ways to get in touch; company details are a separate line below them
+  if (el('org-contacts')) {   // who to write to, by purpose: one line of responsibility and one channel each
+    const ch = (id) => org.contacts.find((c) => c.id === id);
+    const mail = (c) => c && `<a href="${c.href}">${c.value}</a>`;
+    const form = (topic, t) => `<a href="contacts.html?topic=${topic}#contact" data-topic="${topic}">${t}</a>`;
     el('org-contacts').innerHTML = [
-      ...org.contacts.map((c) => [c.label, `<a href="${c.href}">${c.value}</a>`, c.note]),
-      ...(org.press ? [['Media', `<a href="${org.press.href}">${org.press.value}</a>`, 'Press &amp; brand requests']] : []),
-    ].map(([k, v, n]) => `<div><span class="kicker">${k}</span><p class="t-h3 mt-s">${v}</p>${n ? `<span>${n}</span>` : ''}</div>`).join('');
-    el('org-contacts').insertAdjacentHTML('afterend', `<dl class="org-req"><div><dt>Legal entity</dt><dd>${org.legalName}</dd></div><div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div></dl>`);
+      ['Official correspondence', 'Written confirmation of company details and documents; checking that a message comes from QWI.', form('official', 'Send a request')],
+      ['Documents', 'Product documentation, editions and languages. Shared after we verify your organisation.', form('docs', 'Send a request')],
+      ['Support', 'Warranty, repair, training and software updates for delivered systems.', mail(ch('support')) || form('support', 'Send a request')],
+      ['Sales', 'Catalogues, offers and configurations.', mail(ch('sales')) || form('sales', 'Send a request')],
+      ['General', 'Everything else.', [mail(ch('general')), ch('phone') && mail(ch('phone'))].filter(Boolean).join('<br>')],
+      ['Press', 'Media requests and comments.', org.press ? mail(org.press) : form('press', 'Send a request')],
+      ['Careers', 'Introducing yourself to the hiring team.', `<a href="careers.html#contact">Careers page</a>`],
+    ].map(([k, n, v]) => `<div><span class="kicker">${k}</span><p class="t-h3 mt-s">${v}</p><span>${n}</span></div>`).join('');
+    el('org-contacts').insertAdjacentHTML('afterend', `<dl class="org-req"><div><dt>Legal entity</dt><dd>${org.legalName}</dd></div><div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div></dl>
+      <p class="t-body org-req__note">How the names QWI, WIY and Quantum WIY relate: <a class="more more--u" href="company.html#names">Brands and legal entities ${I.arrow}</a><br>
+      To check that a message really comes from QWI, send a request with the topic <a href="contacts.html?topic=official#contact" data-topic="official">Official correspondence</a>.</p>`);
   }
+  if (el('org-names')) {   // Company → brands and legal entities
+    el('org-names').innerHTML = `<table class="names"><thead><tr><th>Name</th><th>Role</th><th>Where you see it</th><th>Source</th></tr></thead><tbody>
+      ${org.names.map((x) => `<tr><th scope="row">${x.name}</th><td data-label="Role">${x.role}</td><td data-label="Where you see it">${x.seen}</td><td data-label="Source">${x.source ? `<a href="${x.source.href}" ${/^https?:/.test(x.source.href) ? 'target="_blank" rel="noopener"' : ''}>${x.source.label}</a>` : '—'}</td></tr>`).join('')}
+    </tbody></table>`;
+  }
+  if (el('support-contact')) {
+    const s = org.contacts.find((c) => c.id === 'support');
+    el('support-contact').innerHTML = `${s ? `Support: <a href="${s.href}">${s.value}</a> · ` : ''}<a href="contacts.html?topic=docs#contact">Request the current edition of a document</a>`;
+  }
+  if (el('home-domains')) {   // home: the portfolio, one card per catalogue category
+    el('home-domains').innerHTML = domains.map((d) => `
+      <a class="dom rv" href="${domUrl(d.id)}"><div class="dom__img"><img src="${d.cover}" alt="" loading="lazy"></div>
+        <div class="dom__body"><span class="kicker">${d.name}</span><b>${d.title} ${I.arrow}</b><span>${byDomain(d.id).length} ${byDomain(d.id).length === 1 ? 'system' : 'systems'}</span></div></a>`).join('');
+  }
+  if (el('status-legend')) {
+    el('status-legend').innerHTML = `${WIY.statuses.map(([k, t]) => `<span><b>${k}</b> ${t}</span>`).join('')}<span><b class="tag tag--doc">NSN</b> NATO Stock Number assigned. A codification mark, not a stage.</span> <a href="#gl-h">All terms</a>`;
+  }
+  if (el('gl-status')) el('gl-status').innerHTML = WIY.statuses.map(([k, t]) => `<div><dt>${k}</dt><dd>${t}</dd></div>`).join('');
   if (el('hero')) slider(el('hero'));
 
   bindHeader();
