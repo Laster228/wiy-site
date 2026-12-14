@@ -34,6 +34,16 @@
     if (p && p.status) el.textContent = p.status;
   });
 
+  // product news: items from the shared feed tagged with this product (never copied by hand)
+  const pn = $('pnews');
+  if (pn) {
+    const items = (window.WIY.news || []).filter((n) => n.product === pn.dataset.product);
+    pn.innerHTML = items.map((n) => `<article>
+      <img src="${n.image}" alt="" loading="lazy"><time>${n.date} · ${n.source}</time><h3>${n.title}</h3>
+      ${n.url ? `<a href="${n.url}" target="_blank" rel="noopener">Read at ${n.source}</a>` : ''}</article>`).join('');
+    pn.closest('section').hidden = !items.length;
+  }
+
   // footer: same links and official contacts as the shared footer
   $('ftr-top').innerHTML = `
     <div><div class="ftr__brand">${org.brand}</div><p>Interceptor drones and layered air defence systems. A ${org.group.name} company.</p></div>

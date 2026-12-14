@@ -343,6 +343,11 @@ html.is-nav-open { overflow: hidden; }
 .tabs button:hover { color: var(--black); }
 .tabs button[aria-selected='true'] { color: var(--black); border-bottom-color: var(--black); }
 .tabs sup { font-size: 0.6875rem; margin-left: 3px; }
+@media (max-width: 760px) { .tabs { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); padding-right: 40px; } }   /* the row continues to the right */
+.news-empty { padding: 48px 0; color: var(--gray-500); }
+.org-req { display: flex; flex-wrap: wrap; gap: 8px 40px; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 0.875rem; }
+.org-req div { display: flex; gap: 12px; }
+.org-req dt { color: var(--gray-500); }
 .cat-group + .cat-group { margin-top: clamp(72px, 8vw, 128px); }
 
 /* ==========================================================================

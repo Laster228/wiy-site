@@ -68,8 +68,7 @@
             ${domains.map((d) => `<li data-mega><a class="menu__a" href="${domUrl(d.id)}" ${cur === d.id ? 'aria-current="page"' : ''}>${d.name}</a>${megaProducts(d)}</li>`).join('')}
           </ul>
           <div class="hdr__right">
-            <ul class="menu"><li data-mega><a class="menu__a" href="company.html">Company</a>${company}</li></ul>
-            <a class="icon-btn" href="products.html" aria-label="Search products">${I.search}</a>
+            <ul class="menu"><li><a class="menu__a" href="products.html" ${body.dataset.page === 'products' ? 'aria-current="page"' : ''}>All products</a></li><li data-mega><a class="menu__a" href="company.html">Company</a>${company}</li></ul>
             <span class="lang-btn" role="group" aria-label="Language">${I.globe}<b>EN</b><span class="lang-off" title="Ukrainian version in preparation" aria-disabled="true">UA</span></span>
             <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
           </div>
@@ -312,6 +311,27 @@
       : `<article class="post post--static rv">${inner}</article>`;
   };
 
+  /* ---------- News: filter by category (?cat=…), empty state per category ---------- */
+  const NEWS_CATS = [['all', 'All'], ['products', 'Products'], ['company', 'Company'], ['group', 'Quantum Systems Group'], ['media', 'Media coverage'], ['events', 'Events']];
+  function newsPage(list, tabs, empty) {
+    const apply = (cat) => {
+      const items = cat === 'all' ? news : news.filter((n) => (n.cats || []).includes(cat));
+      list.innerHTML = items.map(post).join('');
+      list.classList.toggle('news--feature', cat === 'all');
+      empty.hidden = items.length > 0;
+      tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === cat)));
+      reveal();
+    };
+    tabs.innerHTML = NEWS_CATS.map(([k, t]) => `<button type="button" role="tab" data-cat="${k}">${t}</button>`).join('');
+    tabs.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      apply(b.dataset.cat);
+      history.replaceState(null, '', b.dataset.cat === 'all' ? 'news.html' : `news.html?cat=${b.dataset.cat}`);
+    });
+    const c = qs.get('cat');
+    apply(NEWS_CATS.some(([k]) => k === c) ? c : 'all');
+  }
+
   /* ---------- Home slider ---------- */
   function slider(root) {
     const slides = [...root.querySelectorAll('.slide')];
@@ -481,6 +501,14 @@
         </div>
       </section>
 
+      ${news.some((n) => n.product === p.slug) ? `
+      <section class="section" id="product-news">
+        <div class="container">
+          <div class="head"><div class="head__l"><span class="kicker">Product news</span><h2 class="t-h2">${p.name} in the news</h2></div></div>
+          <div class="news">${news.filter((n) => n.product === p.slug).map(post).join('')}</div>
+        </div>
+      </section>` : ''}
+
       ${related.length ? `
       <section class="section" data-rail>
         <div class="container">
@@ -534,12 +562,14 @@
   if (el('product')) product(el('product'));
   if (el('home-products')) el('home-products').innerHTML = products.filter((p) => p.domain !== 'gcs').map(card).join('');
   if (el('home-news')) el('home-news').innerHTML = news.slice(0, 3).map(post).join('');
-  if (el('news-list')) el('news-list').innerHTML = news.map(post).join('');
-  if (el('org-contacts')) el('org-contacts').innerHTML = [
-    ...org.contacts.map((c) => [c.label, `<a href="${c.href}">${c.value}</a>`, c.note]),
-    ['Procurement', `NCAGE ${org.ncage}`, 'Verified NATO supplier'],
-    ...(org.press ? [['Media', `<a href="${org.press.href}">${org.press.value}</a>`, 'Press &amp; brand requests']] : []),
-  ].map(([k, v, n]) => `<div><span class="kicker">${k}</span><p class="t-h3 mt-s">${v}</p>${n ? `<span>${n}</span>` : ''}</div>`).join('');
+  if (el('news-list')) newsPage(el('news-list'), el('news-tabs'), el('news-empty'));
+  if (el('org-contacts')) {   // ways to get in touch; company details are a separate line below them
+    el('org-contacts').innerHTML = [
+      ...org.contacts.map((c) => [c.label, `<a href="${c.href}">${c.value}</a>`, c.note]),
+      ...(org.press ? [['Media', `<a href="${org.press.href}">${org.press.value}</a>`, 'Press &amp; brand requests']] : []),
+    ].map(([k, v, n]) => `<div><span class="kicker">${k}</span><p class="t-h3 mt-s">${v}</p>${n ? `<span>${n}</span>` : ''}</div>`).join('');
+    el('org-contacts').insertAdjacentHTML('afterend', `<dl class="org-req"><div><dt>Legal entity</dt><dd>${org.legalName}</dd></div><div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div></dl>`);
+  }
   if (el('hero')) slider(el('hero'));
 
   bindHeader();

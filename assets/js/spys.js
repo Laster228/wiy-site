@@ -15,6 +15,11 @@
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var active = -1, elapsed = 0, visible = true;
+  var paused = reduce;   // the slideshow can be stopped; with reduced motion it starts stopped
+  var pause = document.getElementById('pause');
+  function setPaused(p) { paused = p; pause.setAttribute('aria-pressed', String(p)); pause.setAttribute('aria-label', p ? 'Play the slideshow' : 'Pause the slideshow'); hero.classList.toggle('is-paused', p); }
+  pause.addEventListener('click', function () { setPaused(!paused); });
+  setPaused(paused);
 
 
   function show(i) {
@@ -52,7 +57,7 @@
   var last = performance.now();
   (function loop(now) {
     var dt = Math.min(50, now - last); last = now;
-    if (visible && !reduce && !document.hidden) {
+    if (visible && !paused && !document.hidden) {
       elapsed += dt;
       if (elapsed >= dur()) show(active + 1);
     }

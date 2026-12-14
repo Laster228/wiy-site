@@ -818,7 +818,7 @@
   const thrCv = document.getElementById('ct-threats'), tctx = thrCv && thrCv.getContext('2d');
   const THR = { speed: 15, spawnKm: 92, intK: 2.6, wave: 6800, stagger: 850, hitKm: 0.8 };   // km/s · km · × drone speed · ms · ms · km
   const ORDER = ['L', 'M', 'S'], THREAT_C = '#ff5b2e';
-  let drones = [], ints = [], fx = [], thrTask = null, thrLast = 0, nextWave = 0, heroOnScreen = true;
+  let drones = [], ints = [], fx = [], thrTask = null, thrLast = 0, nextWave = 0, heroOnScreen = true, simPaused = false;
   const unitOf = (p) => laea(p.lon, p.lat);
   const planeOf = (ux, uy) => [ux * S - minX - vx, maxY - uy * S - vy];
   function spawnWave(now) {
@@ -832,7 +832,7 @@
     });
   }
   function threatTick(now) {
-    const on = !reduced && heroOnScreen && !document.hidden && hero.classList.contains('is-docked') && geo && tctx;
+    const on = !reduced && !simPaused && heroOnScreen && !document.hidden && hero.classList.contains('is-docked') && geo && tctx;
     if (!on) { drones = []; ints = []; fx = []; if (tctx) tctx.clearRect(0, 0, thrCv.width, thrCv.height); thrTask = null; return false; }
     const dt = Math.min(0.05, (now - (thrLast || now)) / 1000), step = (THR.speed * dt) / EARTH_KM; thrLast = now;
     if (now >= nextWave) { spawnWave(now); nextWave = now + THR.wave; }
@@ -933,13 +933,24 @@
     }
   }
   function startThreats(delay = 0) {
-    if (reduced || !tctx || thrTask) return;
+    if (reduced || simPaused || !tctx || thrTask) return;
     thrLast = 0; nextWave = performance.now() + delay;
     thrTask = addTask(threatTick);
   }
   // only while the hero is visible: no work when the page is scrolled past it or the tab is hidden
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => { heroOnScreen = es[es.length - 1].isIntersecting; if (heroOnScreen && hero.classList.contains('is-docked')) startThreats(400); }).observe(hero);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && hero.classList.contains('is-docked')) startThreats(400); });
+  // the visitor can stop the simulated threats; with reduced motion they never run
+  const simBtn = document.getElementById('ct-sim');
+  if (simBtn) {
+    if (reduced) simBtn.hidden = true;
+    simBtn.addEventListener('click', () => {
+      simPaused = !simPaused;
+      simBtn.setAttribute('aria-pressed', String(simPaused));
+      simBtn.textContent = simPaused ? 'Play simulation' : 'Pause simulation';
+      if (!simPaused && hero.classList.contains('is-docked')) startThreats(0);
+    });
+  }
 
   // effector launch sites around a point, as angle (plane, y down) + distance in km, so they move
   // with it: L effectors scattered near the M ring, M effectors near the S ring, S effectors in a small
