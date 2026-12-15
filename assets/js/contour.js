@@ -818,7 +818,7 @@
   const thrCv = document.getElementById('ct-threats'), tctx = thrCv && thrCv.getContext('2d');
   const THR = { speed: 15, spawnKm: 92, intK: 2.6, wave: 6800, stagger: 850, hitKm: 0.8 };   // km/s · km · × drone speed · ms · ms · km
   const ORDER = ['L', 'M', 'S'], THREAT_C = '#ff5b2e';
-  let drones = [], ints = [], fx = [], thrTask = null, thrLast = 0, nextWave = 0, heroOnScreen = true, simPaused = false;
+  let drones = [], ints = [], fx = [], thrTask = null, thrLast = 0, nextWave = 0, heroOnScreen = true;
   const unitOf = (p) => laea(p.lon, p.lat);
   const planeOf = (ux, uy) => [ux * S - minX - vx, maxY - uy * S - vy];
   function spawnWave(now) {
@@ -832,7 +832,7 @@
     });
   }
   function threatTick(now) {
-    const on = !reduced && !simPaused && heroOnScreen && !document.hidden && hero.classList.contains('is-docked') && geo && tctx;
+    const on = !reduced && heroOnScreen && !document.hidden && hero.classList.contains('is-docked') && geo && tctx;
     if (!on) { drones = []; ints = []; fx = []; if (tctx) tctx.clearRect(0, 0, thrCv.width, thrCv.height); thrTask = null; return false; }
     const dt = Math.min(0.05, (now - (thrLast || now)) / 1000), step = (THR.speed * dt) / EARTH_KM; thrLast = now;
     if (now >= nextWave) { spawnWave(now); nextWave = now + THR.wave; }
@@ -933,24 +933,13 @@
     }
   }
   function startThreats(delay = 0) {
-    if (reduced || simPaused || !tctx || thrTask) return;
+    if (reduced || !tctx || thrTask) return;
     thrLast = 0; nextWave = performance.now() + delay;
     thrTask = addTask(threatTick);
   }
   // only while the hero is visible: no work when the page is scrolled past it or the tab is hidden
   if ('IntersectionObserver' in window) new IntersectionObserver((es) => { heroOnScreen = es[es.length - 1].isIntersecting; if (heroOnScreen && hero.classList.contains('is-docked')) startThreats(400); }).observe(hero);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && hero.classList.contains('is-docked')) startThreats(400); });
-  // the visitor can stop the simulated threats; with reduced motion they never run
-  const simBtn = document.getElementById('ct-sim');
-  if (simBtn) {
-    if (reduced) simBtn.hidden = true;
-    simBtn.addEventListener('click', () => {
-      simPaused = !simPaused;
-      simBtn.setAttribute('aria-pressed', String(simPaused));
-      simBtn.textContent = simPaused ? 'Play simulation' : 'Pause simulation';
-      if (!simPaused && hero.classList.contains('is-docked')) startThreats(0);
-    });
-  }
 
   // effector launch sites around a point, as angle (plane, y down) + distance in km, so they move
   // with it: L effectors scattered near the M ring, M effectors near the S ring, S effectors in a small
@@ -1487,24 +1476,7 @@
       layout(true, true); hero.classList.remove('is-anim');
     }, 250);
   });
-
-  /* ---------- Layers L / M / S ---------- */
-  const layers = [...document.querySelectorAll('.ct-layer')];
-  const wrap = document.getElementById('ct-layers');
-  if (!layers.length) return;
-  let curLayer = 0, cycle, inView = false, hover = false;
-  const desktop = window.matchMedia('(min-width: 1000px)');
-  const set = (i) => { curLayer = i; layers.forEach((l, k) => l.classList.toggle('is-active', k === i)); };
-  const tick2 = () => { clearInterval(cycle); cycle = setInterval(() => { if (inView && !hover && desktop.matches && !reduced) set((curLayer + 1) % layers.length); }, 4500); };
-  layers.forEach((l, i) => {
-    l.addEventListener('mouseenter', () => set(i));
-    l.addEventListener('focus', () => set(i));
-    l.addEventListener('click', () => set(i));
-  });
-  wrap.addEventListener('mouseenter', () => { hover = true; });
-  wrap.addEventListener('mouseleave', () => { hover = false; tick2(); });
-  new IntersectionObserver(([e]) => { inView = e.isIntersecting; }, { threshold: 0.35 }).observe(wrap);
-  tick2();
+  /* Layers L / M / S: no script — all three are always shown in full, hover highlights one (CSS) */
 })();
 
 /* ==========================================================================
@@ -1567,4 +1539,144 @@
     const io = new IntersectionObserver((es) => es.forEach((e) => play(e.target, e.isIntersecting)), { threshold: 0.6 });
     tiles.forEach((t) => io.observe(t));
   }
+})();
+
+/* ==========================================================================
+   Integration, built around the dome: the sensors stand on the block's left edge, the interceptors and the
+   feedback on its right edge; a wire runs from each label to the nearest point of the dome (data dashes on
+   them, CSS, only on screen), the feedback wire runs back from the interceptors into the dome. Redrawn on resize
+   ========================================================================== */
+(function () {
+  const map = document.getElementById('ct-int');
+  if (!map) return;
+  const sec = map.closest('.ct-int');
+  const svg = map.querySelector('.ct-int__wires');
+  const hub = map.querySelector('[data-int="hub"]');
+  const ins = [...map.querySelectorAll('[data-int="in"]')];
+  const outs = [...map.querySelectorAll('[data-int="out"]')];
+  const fb = map.querySelector('[data-int="fb"]');
+  const NS = 'http://www.w3.org/2000/svg';
+  const EDGE = parseFloat(hub.dataset.edge) || 1;   // the sphere's diameter as a share of the hub box
+  const curve = (x1, y1, x2, y2) => { const k = (x2 - x1) * 0.5; return `M${x1} ${y1}C${x1 + k} ${y1} ${x2 - k} ${y2} ${x2} ${y2}`; };
+  const wires = new Map();   // label → its wire, for the hover highlight
+
+  function draw() {
+    svg.textContent = ''; wires.clear();
+    if (getComputedStyle(svg).display === 'none') return;   // phones: a plain column, no wires
+    const o = map.getBoundingClientRect();
+    const r = (el) => { const b = el.getBoundingClientRect(); return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top, cx: (b.left + b.right) / 2 - o.left, cy: (b.top + b.bottom) / 2 - o.top }; };
+    const h = r(hub), R = ((h.r - h.l) / 2) * EDGE;
+    h.cy = h.b;   // the dome: the sphere's centre on the hub's bottom edge (--cy: 1)
+    const onCircle = (x, y) => { const a = Math.atan2(y - h.cy, x - h.cx); return [h.cx + Math.cos(a) * R, h.cy + Math.sin(a) * R]; };
+    const add = (d, cls, card) => {
+      const base = document.createElementNS(NS, 'path'); base.setAttribute('d', d); base.setAttribute('class', cls === 'fb' ? 'fb' : 'w'); svg.append(base);
+      const dot = document.createElementNS(NS, 'path'); dot.setAttribute('d', d); dot.setAttribute('class', 'd' + (cls ? ' d--' + cls : '')); svg.append(dot);
+      if (card) wires.set(card, base);
+    };
+    ins.forEach((el) => { const c = r(el), [x, y] = onCircle(c.r, c.cy); add(curve(c.r + 12, c.cy, x, y), '', el); });
+    outs.forEach((el) => { const c = r(el), [x, y] = onCircle(c.l, c.cy); add(curve(x, y, c.l - 12, c.cy), el.dataset.ech.toLowerCase(), el); });
+    // the feedback: from its label under the interceptors back into the dome — drawn in that direction, so its dashes run home
+    if (fb) { const c = r(fb), [x, y] = onCircle(c.l, c.cy); add(curve(c.l - 12, c.cy, x, y), 'fb', fb); }
+  }
+  map.addEventListener('pointerover', (e) => { const li = e.target.closest('[data-int]'); const w = li && wires.get(li); if (w) w.classList.add('is-hot'); });
+  map.addEventListener('pointerout', (e) => { const li = e.target.closest('[data-int]'); const w = li && wires.get(li); if (w && !li.contains(e.relatedTarget)) w.classList.remove('is-hot'); });
+  // the sphere lights every wire
+  hub.addEventListener('pointerenter', () => wires.forEach((w) => w.classList.add('is-hot')));
+  hub.addEventListener('pointerleave', () => wires.forEach((w) => w.classList.remove('is-hot')));
+
+  let queued = false;
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; draw(); }); } };
+  if ('ResizeObserver' in window) new ResizeObserver(queue).observe(map); else addEventListener('resize', queue);
+  if (document.fonts) document.fonts.ready.then(queue);
+  draw();
+  if ('IntersectionObserver' in window) new IntersectionObserver((es) => sec.classList.toggle('is-live', es[es.length - 1].isIntersecting)).observe(map);
+})();
+
+/* ==========================================================================
+   The sphere — CONTOUR x Mosaic UXS: square dots on a Fibonacci lattice, spinning slowly on a tilted axis.
+   The pointer bends it: the dots under the cursor are pushed apart, grow and brighten, a ripple runs out
+   from the cursor and the echelon-coloured dots light up there; the spin slows down so the bend reads.
+   A label of the map under the pointer runs a wave along the latitudes. Time-based, only on screen,
+   no glow. Reduced motion: a still sphere
+   ========================================================================== */
+(function () {
+  const hub = document.querySelector('.ct-orb');
+  if (!hub) return;
+  const cv = hub.querySelector('canvas'), ctx = cv.getContext('2d');
+  const map = hub.closest('.ct-int__map') || hub.parentNode;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EDGE = parseFloat(hub.dataset.edge) || 0.92;
+  const COL = { L: [111, 211, 137], M: [240, 198, 74], S: [240, 106, 110] };
+  const COLS = { L: `rgb(${COL.L})`, M: `rgb(${COL.M})`, S: `rgb(${COL.S})` };
+  const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
+  let S = 0, dpr = 1;
+  // the hub can be a square (the whole sphere) or the top half of one (the dome: --cy 1, the centre on its bottom edge)
+  let Hh = 0, CY = 0.5, lx = 0, ly = 0, lr = 1;   // lx, ly, lr: the label's centre and half width — the dots under it are dimmed
+  const label = hub.querySelector('.ct-orb__label');
+  const size = () => { const b = hub.getBoundingClientRect(); S = b.width; Hh = b.height; CY = parseFloat(getComputedStyle(hub).getPropertyValue('--cy')) || 0.5; if (label) { const l = label.getBoundingClientRect(); lx = l.left + l.width / 2 - b.left; ly = l.top + l.height / 2 - b.top; lr = Math.max(40, l.width / 2); } dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(S * dpr); cv.height = Math.round(Hh * dpr); const n = CY > 0.75 ? 2400 : 900; if (pts.length !== n) lattice(n); };
+
+  // the pointer in the hub's own pixels (followed with a lag), how much it is on the sphere, the wave energy
+  let mx = 0, my = 0, fx = 0, fy = 0, over = false, p = 0, e = 0, eT = 0;
+  map.addEventListener('pointermove', (ev) => {
+    const b = hub.getBoundingClientRect();
+    mx = ev.clientX - b.left; my = ev.clientY - b.top;
+    over = Math.hypot(mx - b.width / 2, my - b.height * CY) < (b.width / 2) * EDGE * 1.1;
+  });
+  map.addEventListener('pointerover', (ev) => { eT = !hub.contains(ev.target) && ev.target.closest('[data-int]') ? 0.6 : 0; });
+  map.addEventListener('pointerleave', () => { over = false; eT = 0; });
+
+  // the lattice: denser for the dome, which is much bigger and shows only its top half
+  let pts = [];
+  const lattice = (N) => { pts = []; for (let i = 0; i < N; i++) { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; pts.push([Math.cos(a) * r, y, Math.sin(a) * r, i % 9 === 0 ? 'LMS'[(i / 9) % 3 | 0] : '']); } };
+  lattice(900);
+  let rot = 0, t = 0;
+  function paint(dt) {
+    if (!S) return;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, S, Hh);
+    const c = S / 2, cy = Hh * CY, R = (S * EDGE) / 2, ct = Math.cos(0.38), st = Math.sin(0.38), sig2 = Math.min(R * 0.3, 150) ** 2, push = Math.min(R * 0.1, 36);   // the bend: a local dent, capped in px so the big dome doesn't scatter
+    // the dome: a dark veil that mutes the outlined heading behind it, and its outline
+    if (CY > 0.75) { ctx.beginPath(); ctx.arc(c, cy, R, Math.PI, Math.PI * 2); ctx.fillStyle = 'rgba(0,0,0,.5)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1; ctx.stroke(); }
+    rot += dt * 0.14 * (1 - 0.7 * p);
+    const cr = Math.cos(rot), sr = Math.sin(rot);
+    for (const [x0, y0, z0, k] of pts) {
+      const x1 = x0 * cr + z0 * sr, z1 = -x0 * sr + z0 * cr;
+      const yy = y0 * ct - z1 * st, z = y0 * st + z1 * ct;
+      const w = 1 + e * 0.05 * Math.sin(Math.asin(y0) * 7 - t * 3.2);
+      let x = c + x1 * R * w, y = cy + yy * R * w;
+      if (y > Hh + 4) continue;   // the dome: the lower half is out of the box
+      const depth = (z + 1) / 2;
+      let f = 0;
+      if (p > 0.002) {   // the bend under the pointer: a push away from it with a ripple on top, stronger on the front
+        const dx = x - fx, dy = y - fy, d = Math.hypot(dx, dy) || 1;
+        const g = Math.exp(-(d * d) / sig2) * (0.35 + 0.65 * depth);
+        const rip = Math.sin(d * 0.09 - t * 7) * Math.exp(-d / Math.min(R * 0.7, 260)) * 2;
+        const m = (push * g + rip) * p;
+        x += (dx / d) * m; y += (dy / d) * m;
+        f = g * p;
+      }
+      const a = Math.min(1, (0.1 + 0.7 * depth) * (0.2 + 0.8 * smooth(lr * 0.8, lr * 1.6, Math.hypot(x - lx, y - ly))) + 0.5 * f);   // the label stays clear
+      const s = (1 + depth * 1.3) * (1 + 0.6 * f);
+      const col = k ? Math.min(1, Math.max(e, f * 1.6)) : 0;
+      // colours stay fixed strings, the alpha goes through globalAlpha: no colour string to build and parse per dot
+      if (col > 0.02) { ctx.globalAlpha = a * col; ctx.fillStyle = COLS[k]; ctx.fillRect(x - s, y - s, s * 2, s * 2); }
+      ctx.globalAlpha = a * (1 - col); ctx.fillStyle = '#fff'; ctx.fillRect(x - s / 2, y - s / 2, s, s);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  let raf = 0, last = 0, on = false;
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now; t += dt;
+    if (p < 0.02) { fx = mx; fy = my; }   // the bend starts where the pointer comes in
+    const k = Math.min(1, dt * 10); fx += (mx - fx) * k; fy += (my - fy) * k;
+    p += ((over ? 1 : 0) - p) * Math.min(1, dt * 5);
+    e += (eT - e) * Math.min(1, dt * 4);
+    paint(dt);
+    if (on) raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (on || still) return; on = true; last = performance.now(); raf = requestAnimationFrame(frame); };
+  const stop = () => { on = false; cancelAnimationFrame(raf); };
+  size(); paint(0);
+  if ('ResizeObserver' in window) new ResizeObserver(() => { size(); paint(0); }).observe(hub);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([en]) => (en.isIntersecting ? start() : stop())).observe(hub); else start();
 })();

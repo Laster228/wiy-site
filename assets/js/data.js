@@ -54,24 +54,19 @@ WIY.newsKinds = { own: 'QWI news', group: 'Group announcement', media: 'Media co
 
 WIY.domains = [
   {
-    id: 'cuas', name: 'cUAS', title: 'Counter-UAS',
-    lead: 'Interceptor UAVs that defeat Shahed-type loitering munitions, jet-powered drones and reconnaissance wings — a cost-efficient layer of air defence.',
+    id: 'cuas', name: 'cUAS', nav: 'Interceptors', title: 'Counter-UAS',
+    lead: 'Against Shahed-type drones, jet drones and reconnaissance wings.',
     cover: 'assets/img/photo/strila-field-antenna.webp',
   },
   {
-    id: 'isr', name: 'ISR', title: 'Reconnaissance',
-    lead: 'Rapid-deployment tactical reconnaissance UAVs with digital video links for real-time situational awareness.',
+    id: 'isr', name: 'ISR', nav: 'Reconnaissance', title: 'Reconnaissance',
+    lead: 'Fast to deploy, with a digital video link in real time.',
     cover: 'assets/img/photo/placeholder-isr-forest.webp',
   },
   {
-    id: 'strike', name: 'Strike', title: 'Strike',
-    lead: 'FPV and reusable multi-role strike platforms with protected FHSS links and day/thermal optics for contested environments.',
+    id: 'strike', name: 'Strike', nav: 'Strike drones', title: 'Strike',
+    lead: 'FPV and reusable strike drones with FHSS links and day/thermal optics.',
     cover: 'assets/img/pomsta-xv.webp',
-  },
-  {
-    id: 'gcs', name: 'GCS & Software', title: 'Ground Control & Software',
-    lead: 'The QWI Ground Control Station and software stack — radar integration, semi-autonomous cueing and real-time OSD for interceptor crews.',
-    cover: 'assets/img/photo/gcs-van-dusk.webp',
   },
 ];
 
@@ -80,14 +75,11 @@ WIY.products = [
   {
     slug: 'strila', name: 'STRILA', domain: 'cuas', role: 'Long-range interceptor',
     headline: 'Interception before the threat reaches the protected area',
-    tagline: 'A long-range interceptor UAV for engaging attack and reconnaissance UAVs at extended distances, before they reach the protected area.',
+    tagline: 'Engages attack and reconnaissance drones at up to 50 km.',
     status: 'In development',
     image: 'assets/img/strila-2-lr.webp',
     kpis: [['50', 'km', 'Interception range'], ['30', 'min', 'Flight time'], ['310', 'km/h', 'Maximum speed'], ['500', 'g', 'Warhead']],
-    intro: [
-      'STRILA combines rapid automatic take-off, autonomous navigation to the interception area and AI-assisted terminal guidance.',
-      'Integration with QWI software, radars and other target-designation sources enables timely threat detection and precise guidance at extended ranges while reducing operator workload.',
-    ],
+    intro: [],
     capabilities: [
       ['AI-assisted terminal guidance', 'Autonomous navigation to the interception area with AI-assisted final approach.'],
       ['Radar cueing', 'Integration with QWI software, radars and other target-designation sources.'],
@@ -125,15 +117,12 @@ WIY.products = [
   {
     slug: 'spys-hl', name: 'SPYS HL', domain: 'cuas', role: 'Hand-launched interceptor',
     headline: 'Interception from the operator’s hand',
-    tagline: 'A hand-launched variant of SPYS for mobile protection of positions and units without fixed infrastructure.',
+    tagline: 'Hand-launched SPYS for mobile protection of positions and units.',
     status: 'In development',
     image: 'assets/img/spys-hl.webp',
     hero: 'assets/img/photo/spys-hl-kit.webp', heroStudio: true,
     kpis: [['600', 'km/h', 'Maximum speed'], ['12', 'km', 'Tactical range'], ['50', 'm/s', 'Climb rate'], ['300', 'g', 'Warhead']],
-    intro: [
-      'SPYS HL is designed for the rapid engagement of jet-powered attack drones. Its compact launch system enables operation without fixed infrastructure.',
-      'After launch, the platform autonomously proceeds to the interception area, acquires the target and performs AI-assisted terminal guidance.',
-    ],
+    intro: [],
     capabilities: [
       ['Hand launch', 'No fixed infrastructure — mobile protection for positions and units.'],
       ['AI-assisted terminal guidance', 'Autonomous target acquisition and AI-assisted final approach.'],
@@ -152,7 +141,7 @@ WIY.products = [
     status: 'In service', nsn: true,
     image: 'assets/img/kruk.webp',
     kpis: [['28', 'km', 'Flight range'], ['36', 'min', 'Endurance'], ['350', 'm', 'Operating altitude'], ['2', 'km', 'Vehicle detection']],
-    intro: ['Optimised for quick deployment: minimal preparation, maximum mission efficiency. Reliable communications, interference resistance and easy operation shorten decision time.'],
+    intro: [],
     capabilities: [['Digital video link', 'Stable picture even in harsh weather.'], ['Rapid deployment', 'Minimal preparation before launch.']],
     specs: [['Tactical range', '14 km'], ['Maximum flight range', '28 km'], ['Flight time', '36 min'], ['Operating altitude', '350 m'], ['Vehicle detection & recognition', '2 000 m'], ['Video link', 'Digital']],
   },
@@ -163,7 +152,7 @@ WIY.products = [
     status: 'In service',
     image: 'assets/img/kruk-mini.webp',
     kpis: [['28', 'km', 'Flight range'], ['36', 'min', 'Endurance'], ['350', 'm', 'Operating altitude'], ['DIG', '', 'Video link']],
-    intro: ['Lightweight and simple to use — minimal setup, maximum efficiency.'],
+    intro: [],
     capabilities: [['Portable', 'Lightweight form factor for small teams.'], ['Digital video link', 'Stable picture in harsh weather.']],
     specs: [['Tactical range', '14 km'], ['Maximum flight range', '28 km'], ['Flight time', '36 min'], ['Operating altitude', '350 m'], ['Video link', 'Digital']],
   },
@@ -176,7 +165,7 @@ WIY.products = [
     status: 'In service', nsn: true,
     image: 'assets/img/seemka.webp',
     kpis: [['14', 'km', 'Tactical range'], ['14', 'min', 'Flight time'], ['4', 'W', 'FHSS link'], ['1.1', 'kg', 'Payload']],
-    intro: ['Acro / Horizon / Angle flight modes for pilots of all levels, in-flight video-frequency switching and day/thermal optics ensure confident target acquisition day or night — even under active EW.'],
+    intro: ['Acro, Horizon and Angle flight modes for pilots of any level.'],
     capabilities: [['EW-resilient', '4 W FHSS link with in-flight video-frequency switching.'], ['Day & night', '640 day/thermal camera.']],
     specs: [['Tactical range', '14 km'], ['Flight time with payload', '14 min'], ['Control & telemetry', '770–1000 MHz, FHSS'], ['Maximum payload', '1 100 g'], ['Flight modes', 'Acro, Horizon, Angle'], ['Video link', 'Analog']],
   },
@@ -187,7 +176,7 @@ WIY.products = [
     status: 'In service',
     image: 'assets/img/dora.webp',
     kpis: [['3', 'kg', 'Payload'], ['22', 'km', 'Range with payload'], ['25', 'min', 'Endurance'], ['4', 'W', 'FHSS link']],
-    intro: ['A 4 W FHSS transmitter with in-flight video-frequency hopping maintains the link under active EW.'],
+    intro: [],
     capabilities: [['EW-resilient', '4 W FHSS modem with in-flight video hopping.'], ['Day & night', 'Thermal and day optics.']],
     specs: [['Tactical range', '15 km'], ['Maximum range with payload', '22 km'], ['Flight time with payload', '25 min'], ['Maximum payload', '3 000 g'], ['Flight modes', 'Acro, Horizon, Angle'], ['Video link', 'Analog']],
   },
@@ -198,7 +187,7 @@ WIY.products = [
     status: 'In service', nsn: true,
     image: 'assets/img/pomsta-x.webp',
     kpis: [['3', 'kg', 'Payload'], ['14', 'km', 'Range with payload'], ['24', 'min', 'Endurance'], ['EW', '', 'Resilient']],
-    intro: ['Engages personnel, vehicles and fortifications, performs remote mining and delivers special payloads in adverse conditions. Modular design for quick integration.'],
+    intro: ['Against personnel, vehicles and fortifications; also remote mining and special payloads.'],
     capabilities: [['Returns to base', 'Drop-and-return profile lowers cost per effect.'], ['EW-resilient', 'Operates under EW on control and telemetry channels.']],
     specs: [['Tactical range', '10 km'], ['Maximum range with payload', '14 km'], ['Flight time with payload', '24 min'], ['Maximum payload', '3 000 g'], ['Video link', 'Digital']],
   },
@@ -209,37 +198,153 @@ WIY.products = [
     status: 'In service',
     image: 'assets/img/pomsta-xv.webp',
     kpis: [['10', 'kg', 'Payload'], ['50', 'km', 'Range (1.6 kg)'], ['50', 'min', 'Endurance (1.6 kg)'], ['AES', '256', 'Video encryption']],
-    intro: ['Combines high payload capacity and range for precision strikes and special deliveries in harsh conditions.'],
+    intro: [],
     capabilities: [['Heavy lift', 'Up to 10 kg payload.'], ['Secure links', '4 W FHSS control, AES-256 encrypted digital video.']],
     specs: [['Combat radius, 10 kg', '8 km'], ['Combat radius, 1.6 kg', '25 km'], ['Maximum range, 10 kg', '12 km'], ['Maximum range, 1.6 kg', '50 km'], ['Endurance, 10 kg', '17 min'], ['Endurance, 1.6 kg', '50 min'], ['Video link', 'Digital, AES-256']],
   },
-
-  /* ---------------- GCS & Software ---------------- */
-  {
-    slug: 'qwi-gcs', name: 'QWI GCS', domain: 'gcs', role: 'Ground control station',
-    headline: 'One platform. Total operational control.',
-    tagline: 'Purpose-built for interceptor combat operations — developed with operational military units and refined through battlefield experience.',
-    status: 'In service',
-    image: 'assets/img/photo/gcs-osd.webp', imageCover: true,
-    hero: 'assets/img/photo/gcs-osd.webp',
-    kpis: [['2', '', 'Monitors'], ['RLS', '', 'Radar integration'], ['OSD', '', 'Real-time cues'], ['1', '', 'Antenna module']],
-    intro: [
-      'A compact system consisting of an antenna module and a protected control case with two monitors, enabling rapid deployment and operation from a safe standoff distance.',
-      'Direct integration with radar systems and QWI software automatically directs interceptors toward the target sector. On-screen OSD prompts display target bearing, altitude and velocity in real time.',
-    ],
-    capabilities: [
-      ['Radar integration', 'Direct integration with radar stations (RLS) for automatic target-sector cueing.'],
-      ['Semi-autonomous mode', 'Software guides the interceptor; the operator takes over for terminal engagement.'],
-      ['Real-time OSD', 'Bearing, altitude and velocity prompts reduce operator workload.'],
-      ['Ruggedised', 'Protected transport case built for mobile combat crews.'],
-    ],
-    specs: [['Configuration', 'Antenna module + protected control case'], ['Displays', '2 monitors'], ['Integration', 'Radar / RLS, QWI software'], ['Supported interceptors', 'STRILA family, SPYS family']],
-  },
 ];
 
-WIY.OLD_SLUGS = { 'wiy-gcs': 'qwi-gcs', 'strila-2-lr': 'strila' };   // wiy-gcs: before the QWI rename; STRILA 2 LR became STRILA
+WIY.OLD_SLUGS = { 'strila-2-lr': 'strila' };   // STRILA 2 LR became STRILA
 WIY.bySlug = (s) => WIY.products.find((p) => p.slug === (WIY.OLD_SLUGS[s] || s));
 WIY.byDomain = (id) => WIY.products.filter((p) => p.domain === id);
+WIY.PAGES = { spys: 'spys.html' };   // products that already have their own page in the new style
+WIY.productUrl = (p) => WIY.PAGES[p.slug] || `product.html?p=${p.slug}`;
+
+/*
+ * Main menu, the same on every page (main.js and spys-shell.js render it): the product directions,
+ * then Company, which opens a mega menu with every page about the company.
+ */
+WIY.companyNav = {
+  lead: 'QWI Industries develops and manufactures interceptor, reconnaissance and strike UAVs and ground control systems. A Quantum Systems Group company.',
+  pages: ['company', 'news', 'careers', 'contacts'],   // pages that belong to Company: its menu item is marked on them
+  groups: [
+    ['About QWI', [['Who we are', 'company.html'], ['Quality and documents', 'company.html#credentials'], ['Partnerships', 'company.html#partners'], ['Brands and legal entities', 'company.html#names']]],
+    ['Work with us', [['Training and support', 'company.html#support'], ['Careers', 'careers.html'], ['Contact', 'contacts.html']]],
+    ['Updates', [['News', 'news.html'], ['For press', 'news.html#press'], ['Quantum Systems Group', 'https://quantum-systems.com']]],
+  ],
+};
+WIY.nav = {
+  arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>',
+  link([t, h]) {
+    const ext = /^https?:/.test(h);
+    return `<a href="${h}"${ext ? ' target="_blank" rel="noopener"' : ''}>${t.replace(/&(?!amp;)/g, '&amp;')}${WIY.nav.arrow}</a>`;
+  },
+  // product directions by plain names (d.nav); the abbreviation (d.name) stays a kicker in the catalogue.
+  // domain: the direction of the product page being shown, marked in the menu
+  cats(domain) {
+    return WIY.domains.map((d) => `<a href="products.html#${d.id}"${d.id === domain ? ' aria-current="true"' : ''}>${(d.nav || d.name).replace(/&(?!amp;)/g, '&amp;')}</a>`).join('');
+  },
+  // desktop: the centre of the bar holds only the product directions, each with a mega menu of its products;
+  // Company with its panel sits on the right
+  html(page, domain) {
+    return WIY.domains.map((d) => {
+      const label = (d.nav || d.name).replace(/&(?!amp;)/g, '&amp;');
+      return `<div class="hdr__item" data-mega>
+        <a href="products.html#${d.id}" aria-haspopup="true" aria-expanded="false"${d.id === domain ? ' aria-current="true"' : ''}>${label}</a>
+        <div class="hdr__mega"><div class="hdr__mega-in">
+          <div class="hdr__mega-intro"><span>${d.name.replace(/&(?!amp;)/g, '&amp;')}</span><b>${label}</b><p>${d.lead}</p>
+            <a class="hdr__mega-all" href="products.html#${d.id}">All ${label.toLowerCase()}${WIY.nav.arrow}</a></div>
+          <div class="hdr__mega-prods">${WIY.byDomain(d.id).map((p) => `
+            <a class="hdr__mega-prod" href="${WIY.productUrl(p)}">
+              <span class="hdr__mega-pic${p.imageCover ? ' is-cover' : ''}"><img src="${p.image}" alt="" loading="lazy"></span>
+              <b>${p.name}</b><span>${p.role}</span>
+            </a>`).join('')}</div>
+        </div></div>
+      </div>`;
+    }).join('');
+  },
+  company(page) {
+    const c = WIY.companyNav, cur = c.pages.includes(page);
+    return `<div class="hdr__item" data-mega>
+        <a href="company.html" aria-haspopup="true" aria-expanded="false"${cur ? ` aria-current="${page === 'company' ? 'page' : 'true'}"` : ''}>Company</a>
+        <div class="hdr__mega"><div class="hdr__mega-in">
+          <div class="hdr__mega-intro"><b>Company</b><p>${c.lead}</p></div>
+          ${c.groups.map(([g, ls]) => `<div class="hdr__mega-col"><span>${g}</span>${ls.map(WIY.nav.link).join('')}</div>`).join('')}
+        </div></div>
+      </div>`;
+  },
+  // mobile menu: product directions, then the Company pages as an open list
+  mobile(page, cta, domain) {
+    const c = WIY.companyNav;
+    return `${WIY.nav.cats(domain)}
+      <details class="mnav__grp"${c.pages.includes(page) ? ' open' : ''}><summary>Company</summary>
+        ${c.groups.map(([, ls]) => ls.map(WIY.nav.link).join('')).join('')}
+      </details>
+      <a class="mnav__cta" href="${cta[1]}">${cta[0]}</a>
+      <span class="hdr__lang"><b>EN</b> / <span class="lang-off" aria-disabled="true">UA</span></span>`;
+  },
+  // the panel opens on hover (with a short delay before closing) and on keyboard focus; Escape and a click outside close it
+  /*
+   * Bar behaviour on scroll (classes on <html>, styles in header.css):
+   *  data-hdr="dark|light" — colours follow the background of the page right under the bar
+   *    (a section can force it with data-hdr-theme="dark|light", e.g. over a photo);
+   *  is-hdr-hidden — scrolling down hides the bar, scrolling up shows it; never hidden near the page top,
+   *    with a menu open, under the pointer or with keyboard focus inside.
+   */
+  chrome() {
+    const root = document.documentElement, hdr = document.querySelector('.hdr');
+    if (!hdr) return;
+    const known = new WeakMap();
+    const themeOf = (el) => {
+      for (let n = el; n && n !== root; n = n.parentElement) {
+        if (n.dataset.hdrTheme) return n.dataset.hdrTheme;
+        const c = getComputedStyle(n).backgroundColor.match(/[\d.]+/g);
+        if (c && (c[3] === undefined || +c[3] > 0.5)) return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] < 110 ? 'dark' : 'light';
+      }
+      return 'light';
+    };
+    let probeY = 0, last = scrollY, queued = false;
+    const measure = () => {   // the point just under the bar (and under the product line stuck to it)
+      probeY = hdr.offsetHeight + 2;
+    };
+    const busy = () => root.classList.contains('is-nav-open') || hdr.querySelector('.is-open') || hdr.matches(':hover') || hdr.contains(document.activeElement);
+    const update = () => {
+      queued = false;
+      const y = scrollY, d = y - last;
+      if (y < hdr.offsetHeight * 2 || busy()) root.classList.remove('is-hdr-hidden');
+      else if (d > 6) root.classList.add('is-hdr-hidden');
+      else if (d < -6) root.classList.remove('is-hdr-hidden');
+      if (Math.abs(d) > 6) last = y;
+      const el = document.elementsFromPoint(innerWidth / 2, probeY).find((n) => !n.closest('.hdr, .mnav'));
+      if (!el) return;
+      if (!known.has(el)) known.set(el, themeOf(el));
+      if (root.dataset.hdr !== known.get(el)) root.dataset.hdr = known.get(el);
+    };
+    const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+    measure(); update();
+    addEventListener('scroll', queue, { passive: true });
+    addEventListener('resize', () => { measure(); queue(); });
+    addEventListener('load', () => { measure(); queue(); });
+    hdr.addEventListener('focusin', queue);
+  },
+  bind(root = document) {
+    WIY.nav.chrome();
+    const closers = [];
+    root.querySelectorAll('[data-mega]').forEach((item) => {
+      const a = item.querySelector(':scope > a');
+      let t, hold = false, touchOpen = true;
+      const set = (open) => {
+        clearTimeout(t);
+        if (open) closers.forEach((c) => c !== set && c(false));   // one panel at a time: moving along the bar switches at once
+        item.classList.toggle('is-open', open); a.setAttribute('aria-expanded', String(open));
+      };
+      closers.push(set);
+      item.addEventListener('mouseenter', () => set(true));
+      item.addEventListener('mouseleave', () => { t = setTimeout(() => set(false), 160); });
+      item.addEventListener('focusin', () => { if (!hold) set(true); });
+      item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+      item.addEventListener('click', (e) => { if (e.target.closest('.hdr__mega a')) set(false); });
+      // on a touch screen the first tap on a menu item opens its panel, the second follows the link
+      a.addEventListener('pointerdown', (e) => { touchOpen = e.pointerType !== 'touch' || item.classList.contains('is-open'); });
+      a.addEventListener('click', (e) => { if (!touchOpen) { e.preventDefault(); set(true); } touchOpen = true; });
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !item.classList.contains('is-open')) return;
+        set(false); hold = true; a.focus(); hold = false;
+      });
+      document.addEventListener('pointerdown', (e) => { if (!item.contains(e.target)) set(false); });
+    });
+  },
+};
 
 // cats: products · company · group (Quantum Systems Group) · media (coverage by independent media) · events
 WIY.news = [

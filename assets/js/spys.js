@@ -213,3 +213,11 @@
   new MutationObserver(sync).observe(hero, { attributes: true, attributeFilter: ['data-f'] });
   sync();
 })();
+
+// "Show demo" card in Capabilities: a smooth trip back up to the hero (the hero is the top of the page)
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href="#hero"]');
+  if (!a) return;
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});

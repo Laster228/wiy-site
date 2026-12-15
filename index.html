@@ -7,7 +7,8 @@
   <meta name="description" content="CONTOUR is the QWI layered air defence system: long range, mid range and self defence interceptors linked into one closed loop.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@300;400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/contour.css">
   <script>document.documentElement.classList.add('js');</script>
@@ -77,7 +78,6 @@
       </nav>
       <!-- scale bar above the zoom control -->
       <div class="ct-tools">
-        <div class="ct-sim"><span class="ct-sim__note">Illustrative simulation · not live data</span><button class="ct-sim__btn" type="button" id="ct-sim" aria-pressed="false">Pause simulation</button><a class="ct-sim__btn" href="#about">About QWI</a></div>
         <div class="ct-hud__scale" aria-hidden="true"><i id="ct-scale-bar"></i><span>0</span><span id="ct-scale-lbl">50 km</span></div>
         <div class="ct-zoom" role="group" aria-label="Map zoom">
           <button class="ct-zoom__btn" type="button" id="ct-zoom-out" aria-label="Zoom out">−</button>
@@ -91,68 +91,32 @@
       <div class="ct-notes" id="ct-notes" aria-label="Defence echelons">
         <article class="ct-note" data-r="L">
           <header><b>L</b><h3>Long range</h3><em>up to 50 km</em></header>
-          <p>Intercepts far from the object — before strike drones get close.</p>
           <div class="ct-note__fx"><figure><span><img src="assets/img/strila-2-lr.webp" alt=""></span><figcaption>STRILA</figcaption></figure></div>
         </article>
         <article class="ct-note" data-r="M">
           <header><b>M</b><h3>Mid range</h3><em>up to 30 km</em></header>
-          <p>The midline against fast, jet-powered aerial targets.</p>
           <div class="ct-note__fx"><figure><span><img src="assets/img/strila-2-lr.webp" alt=""></span><figcaption>STRILA</figcaption></figure><figure><span><img src="assets/img/spys.webp" alt=""></span><figcaption>SPYS</figcaption></figure><figure><span><img src="assets/img/spys-hl.webp" alt=""></span><figcaption>SPYS HL</figcaption></figure></div>
         </article>
         <article class="ct-note" data-r="S">
           <header><b>S</b><h3>Self defence</h3><em>up to 12 km</em></header>
-          <p>The last line at the object, against anything that gets through.</p>
           <div class="ct-note__fx"><figure><span><img src="assets/img/spys.webp" alt=""></span><figcaption>SPYS</figcaption></figure><figure><span><img src="assets/img/spys-hl.webp" alt=""></span><figcaption>SPYS HL</figcaption></figure></div>
         </article>
       </div>
     </section>
 
-    <!-- H2 + H3 — who stands behind the project, and the whole portfolio -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="split" style="align-items:start">
-          <div class="split__body rv">
-            <span class="kicker">QWI Industries</span>
-            <h2 class="t-h1">Unmanned systems, engineered in Ukraine</h2>
-            <p class="t-lead t-body">QWI Industries develops and manufactures interceptor, reconnaissance and strike UAVs, ground control stations and related systems. Our platforms operate on the front line every day, solving real tasks for units of Ukraine’s Defence Forces.</p>
-            <ul class="facts">
-              <li><b>Group</b><a href="company.html#names">Part of the Quantum Systems Group</a></li>
-              <li><b>A44NJ</b><a href="company.html#credentials">NCAGE supplier code</a></li>
-              <li><b>15,000</b><a href="news.html?cat=group">STRILA interceptors contracted for Ukraine · Mar 2026, Quantum Systems</a></li>
-            </ul>
-            <a class="more more--u mt-s" href="company.html">About the company <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
-          </div>
-          <div class="split__media rv rv-d1"><img src="assets/img/photo/strila-crates.webp" alt="STRILA interceptors in production crates" loading="lazy"></div>
-        </div>
-        <div class="doms mt-l" id="home-domains" aria-label="Product categories"></div>
-      </div>
-    </section>
-
-    <!-- H4 — QWI, CONTOUR, Mosaic: who is who; H5 — local index of the project sections below -->
-    <section class="section ct-statement" id="contour">
-      <div class="container statement">
-        <span class="kicker rv">What is CONTOUR</span>
-        <div>
-          <p class="statement__text rv">CONTOUR is QWI’s layered air defence system. It decides <em>how, when and with which interceptor</em> to engage — and links every layer into <em>one connected shield.</em></p>
-          <dl class="ct-names rv">
-            <div><dt>QWI Industries</dt><dd>The company that develops CONTOUR and the interceptors. <a href="company.html#names">Company details</a></dd></div>
-            <div><dt>CONTOUR</dt><dd>QWI’s layered air defence system: the interceptor layer.</dd></div>
-            <div><dt>Mosaic UXS</dt><dd>Builds the air picture. CONTOUR acts on it.</dd></div>
-          </dl>
-          <nav class="ct-local rv" aria-label="About CONTOUR"><a href="#layers">Echelons</a><a href="#effectors">Effectors</a><a href="#platforms">Launch platforms</a><a href="#mosaic">Mosaic UXS</a><a href="#integration">Integration</a></nav>
-          <div class="btns mt-l rv rv-d1">
-            <a class="btn btn--line" href="#contact">Request a briefing <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
+    <!-- What CONTOUR is and what it includes; each component links to its section below -->
+    <section class="section ct-statement" id="contour" data-pnav="CONTOUR">
+      <div class="container ct-say">
+        <p class="ct-say__text rv">CONTOUR is QWI’s layered air defence system. It decides <em>how, when and with which interceptor</em> to engage — and links every layer into <em>one connected shield.</em></p>
+      </div>
+    </section>
+
     <!-- LAYERS — L / M / S depth columns: straight under the hero, it explains the rings on the map -->
-    <section class="section bg-black" id="layers">
+    <section class="section bg-gray" id="layers" data-pnav="Echelons">
       <div class="container">
         <div class="head">
           <div class="head__l"><span class="kicker">Echelon architecture</span><h2 class="t-h1">Every distance has its interceptor.</h2></div>
-          <p class="t-body">Threats are met in depth: far from the object, on the midline and at the last close-in line. If one layer misses, the next one engages.</p>
+          <p class="t-body">If one layer misses, the next one engages.</p>
         </div>
 
         <div class="ct-axis" aria-hidden="true">
@@ -162,18 +126,16 @@
         </div>
 
         <div class="ct-layers" id="ct-layers">
-          <article class="ct-layer is-active" data-layer="L" tabindex="0">
+          <article class="ct-layer" data-layer="L">
             <div class="ct-layer__top"><span class="ct-layer__k">L</span><div><h3>Long range</h3><span>up to 50 km</span></div></div>
-            <p class="ct-layer__desc">Intercepts far from the object — before strike drones get close.</p>
             <div class="ct-layer__label">Effectors</div>
             <div class="ct-fx">
               <figure><span><img src="assets/img/strila-2-lr.webp" alt="" loading="lazy"></span><figcaption>STRILA</figcaption></figure>
             </div>
             <dl class="ct-layer__meta"><div><dt>Threats</dt><dd>Shahed / Geran · long-range strike drones</dd></div></dl>
           </article>
-          <article class="ct-layer" data-layer="M" tabindex="0">
+          <article class="ct-layer" data-layer="M">
             <div class="ct-layer__top"><span class="ct-layer__k">M</span><div><h3>Mid range</h3><span>up to 30 km</span></div></div>
-            <p class="ct-layer__desc">The midline against fast, jet-powered aerial targets.</p>
             <div class="ct-layer__label">Effectors</div>
             <div class="ct-fx">
               <figure><span><img src="assets/img/strila-2-lr.webp" alt="" loading="lazy"></span><figcaption>STRILA</figcaption></figure>
@@ -182,9 +144,8 @@
             </div>
             <dl class="ct-layer__meta"><div><dt>Threats</dt><dd>Jet-powered drones · Molniya · Italmas</dd></div></dl>
           </article>
-          <article class="ct-layer" data-layer="S" tabindex="0">
+          <article class="ct-layer" data-layer="S">
             <div class="ct-layer__top"><span class="ct-layer__k">S</span><div><h3>Self defence</h3><span>close-in</span></div></div>
-            <p class="ct-layer__desc">The last line at the object, against anything that gets through.</p>
             <div class="ct-layer__label">Effectors</div>
             <div class="ct-fx">
               <figure><span><img src="assets/img/spys.webp" alt="" loading="lazy"></span><figcaption>SPYS</figcaption></figure>
@@ -193,21 +154,15 @@
             <dl class="ct-layer__meta"><div><dt>Threats</dt><dd>Recon UAVs (ZALA, Orlan) · rotary wings</dd></div></dl>
           </article>
         </div>
-        <a class="ct-anyplat" href="#platforms">
-          <span class="ct-anyplat__g" aria-hidden="true"><i class="ct-g ct-g--l"></i><i class="ct-g ct-g--m"></i><i class="ct-g ct-g--s"></i></span>
-          <span><b>Any platform, any echelon.</b> Every layer launches from ground, airborne, naval or hand-held platforms.</span>
-          <span class="ct-anyplat__go">Launch platforms <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></span>
-        </a>
       </div>
     </section>
 
     <!-- EFFECTORS — the interceptor drones of each echelon. The cards are filled by contour.js from
          assets/js/data.js (the same source as the product pages); which echelons a drone serves is set here -->
-    <section class="section bg-gray" id="effectors">
+    <section class="section" id="effectors" data-pnav="Effectors">
       <div class="container">
         <div class="head">
           <div class="head__l"><span class="kicker">Effectors</span><h2 class="t-h1">One interceptor family for every echelon.</h2></div>
-          <p class="t-body">Interceptor drones matched to the range and speed of the threat: STRILA reaches far out for Shahed-class targets, SPYS closes on jet-powered drones on the midline and at the object.</p>
         </div>
         <div class="ct-echf" role="group" aria-label="Show the effectors of one echelon">
           <button type="button" class="is-on" data-f="" aria-pressed="true">All echelons</button>
@@ -225,150 +180,124 @@
 
     <!-- PLATFORMS — multi-platform: the same interceptors fly from any of these carriers, on any echelon
          (the platforms are deliberately not tied to the rings) -->
-    <section class="ct-gal-sec bg-black" id="platforms" aria-label="Launch platforms">
-      <!-- PLATFORM GALLERY — the whole section is one grid of cells with 1px seams: the heading cell, the platform tiles,
-           and empty edge cells (.ct-edge) left and right of the site container that run the seams out to the screen edges.
-           data-video on a tile = its video (muted loop, plays on hover; on touch screens while in view); empty = the render -->
-      <div class="ct-gal" id="ct-gal">
-        <i class="ct-edge ct-edge--1" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--2" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--3" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--4" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--5" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--6" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--7" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--8" aria-hidden="true"></i>
-        <i class="ct-edge ct-edge--9" aria-hidden="true"></i>
-        <div class="ct-tile ct-tile--head">
-          <div class="head">
-            <div class="head__l"><span class="kicker">Launch platforms</span><h2 class="t-h1">Any platform for every interceptor.</h2></div>
-            <p class="t-body">QWI interceptors are not tied to a launcher. Every one of them flies from fixed, mobile, airborne, naval and hand-held platforms — on any echelon, wherever the mission needs it.</p>
-          </div>
+    <section class="section bg-black ct-plat" id="platforms" data-pnav="Platforms" aria-label="Launch platforms">
+      <div class="container">
+        <div class="head">
+          <div class="head__l"><span class="kicker">Launch platforms</span><h2 class="t-h1">Any platform for every interceptor.</h2></div>
+          <p class="t-body">QWI interceptors are not tied to a launcher.</p>
         </div>
-        <figure class="ct-tile ct-tile--box ct-tile--photo" data-video="">
+        <!-- PLATFORM GALLERY — photo tiles in plain gaps: two large ones above, three below, and a narrow full-width note under them.
+             data-video on a tile = its video (muted loop, plays on hover; on touch screens while in view); empty = the photo -->
+        <div class="ct-gal" id="ct-gal">
+        <figure class="ct-tile ct-tile--box" data-video="">
           <div class="ct-tile__media"><img src="assets/img/contour/box-photo.webp" alt="Ground box" loading="lazy"></div>
-          <figcaption class="ct-tile__cap"><span>Ground</span>A containerised launcher, ready to fire.</figcaption>
+          <figcaption class="ct-tile__cap"><span>Ground</span></figcaption>
           <div class="ct-tile__bar"><b>01</b>Ground box<span class="ct-tile__ech" role="img" aria-label="Echelons L, M"><span><i class="ct-g ct-g--l"></i>L</span><span><i class="ct-g ct-g--m"></i>M</span></span></div>
         </figure>
-        <figure class="ct-tile ct-tile--air ct-tile--photo" data-video="">
+        <figure class="ct-tile ct-tile--air" data-video="">
           <div class="ct-tile__media"><img src="assets/img/contour/p19.webp" alt="Carrier aircraft" loading="lazy"></div>
-          <figcaption class="ct-tile__cap"><span>Air</span>Launched in flight, closer to the threat.</figcaption>
+          <figcaption class="ct-tile__cap"><span>Air</span></figcaption>
           <div class="ct-tile__bar"><b>02</b>Carrier aircraft<span class="ct-tile__ech" role="img" aria-label="Echelons L, M"><span><i class="ct-g ct-g--l"></i>L</span><span><i class="ct-g ct-g--m"></i>M</span></span></div>
         </figure>
-        <figure class="ct-tile ct-tile--ugv ct-tile--photo" data-video="">
+        <figure class="ct-tile ct-tile--ugv" data-video="">
           <div class="ct-tile__media"><img src="assets/img/contour/ugv-photo.webp" alt="UGV" loading="lazy"></div>
-          <figcaption class="ct-tile__cap"><span>Ground</span>An uncrewed ground vehicle that moves with the line.</figcaption>
+          <figcaption class="ct-tile__cap"><span>Ground</span></figcaption>
           <div class="ct-tile__bar"><b>03</b>UGV<span class="ct-tile__ech" role="img" aria-label="Echelons L, M"><span><i class="ct-g ct-g--l"></i>L</span><span><i class="ct-g ct-g--m"></i>M</span></span></div>
         </figure>
-        <div class="ct-tile ct-tile--note ct-tile--ech">
-          <span class="ct-tile__glyphs" aria-hidden="true"><i class="ct-g ct-g--l"></i><i class="ct-g ct-g--m"></i><i class="ct-g ct-g--s"></i></span>
-          <p><b>Every platform, every echelon.</b>L · Long range<br>M · Mid range<br>S · Self defence</p>
-        </div>
-        <figure class="ct-tile ct-tile--usv ct-tile--photo" data-video="">
+        <figure class="ct-tile ct-tile--usv" data-video="">
           <div class="ct-tile__media"><img src="assets/img/contour/usv-photo.webp" alt="USV" loading="lazy"></div>
-          <figcaption class="ct-tile__cap"><span>Sea</span>An uncrewed surface vessel for coasts and rivers.</figcaption>
+          <figcaption class="ct-tile__cap"><span>Sea</span></figcaption>
           <div class="ct-tile__bar"><b>04</b>USV<span class="ct-tile__ech" role="img" aria-label="Echelons L, M"><span><i class="ct-g ct-g--l"></i>L</span><span><i class="ct-g ct-g--m"></i>M</span></span></div>
         </figure>
-        <figure class="ct-tile ct-tile--crew ct-tile--photo" data-video="">
+        <figure class="ct-tile ct-tile--crew" data-video="">
           <div class="ct-tile__media"><img src="assets/img/contour/crew-photo.webp" alt="Manual launch" loading="lazy"></div>
-          <figcaption class="ct-tile__cap"><span>Hand-held</span>From the operator’s hand, no infrastructure.</figcaption>
+          <figcaption class="ct-tile__cap"><span>Hand-held</span></figcaption>
           <div class="ct-tile__bar"><b>05</b>Manual launch<span class="ct-tile__ech" role="img" aria-label="Echelons L, M, S"><span><i class="ct-g ct-g--l"></i>L</span><span><i class="ct-g ct-g--m"></i>M</span><span><i class="ct-g ct-g--s"></i>S</span></span></div>
         </figure>
-        <div class="ct-tile ct-tile--note ct-tile--more">
-          <span class="ct-tile__k">Integration-ready carriers</span>
-          <p>UGV · USV · cars · airplanes · helicopters · UAV carriers</p>
+        <p class="ct-gal__more"><b>+</b><span>Also integration-ready</span>cars · helicopters · UAV carriers</p>
         </div>
       </div>
     </section>
 
     <!-- MOSAIC — the coordination layer above CONTOUR: what it does, strategic vs tactical, its two loops -->
-    <section class="section bg-black" id="mosaic">
+    <section class="section section--join bg-black ct-int" id="integration" data-pnav="Integration">
       <div class="container">
         <div class="head">
-          <div class="head__l"><span class="kicker">Mosaic UXS</span><h2 class="t-h1">Mosaic builds the picture. CONTOUR acts on it.</h2></div>
-          <p class="t-body">Sensors and information flow into Mosaic UXS. It detects the threats, coordinates the decisions and integrates the effectors — CONTOUR carries out the air defence.</p>
+          <div class="head__l"><span class="kicker">Integration · Mosaic UXS</span><h2 class="t-h1"><span>Every sensor<i>.</i></span> <span>One picture<i>.</i></span> <span>One decision<i>.</i></span></h2></div>
         </div>
-        <ul class="ct-does" aria-label="What Mosaic UXS does">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg><span>Threat detection</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7M12 12v5"/></svg><span>Decision and coordination</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span>Effector integration</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span>Continuous improvement</span></li>
-        </ul>
-        <div class="ct-duo">
-          <div>
-            <span class="kicker">Mosaic · Strategic coordination</span>
-            <h3 class="t-h2">What is happening, and what does the mission need?</h3>
-            <ul class="ct-list"><li>Common operational picture</li><li>Battlefield management</li><li>Mission planning</li><li>Platform integration</li><li>Information distribution</li></ul>
+        <!-- INTEGRATION MAP — sources → Mosaic UXS with CONTOUR inside → echelons, and the feedback back to the picture.
+             The wires are an SVG drawn by contour.js from the positions of the cards; on phones the map is a plain column -->
+        <div class="ct-int__map" id="ct-int">
+          <svg class="ct-int__wires" aria-hidden="true"></svg>
+          <div class="ct-int__col">
+            <span class="ct-int__label">Sensors</span>
+            <ul class="ct-int__src">
+              <li data-int="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 20h16M12 20v-7"/><path d="M5 10a7 7 0 0 1 14 0"/><path d="M8.5 11a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1"/></svg><div><b>Radar</b></div></li>
+              <li data-int="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><div><b>EO/IR</b></div></li>
+              <li data-int="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="1"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></svg><div><b>Passive sensors</b></div></li>
+              <li data-int="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><div><b>SkyMap</b></div></li>
+              <li data-int="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 10.8l7.4-3.6M8.3 13.2l7.4 3.6"/></svg><div><b>Partner systems</b></div></li>
+            </ul>
           </div>
-          <div class="ct-duo__key">
-            <span class="kicker">CONTOUR · Tactical execution</span>
-            <h3 class="t-h2">How, when and with what do we intercept?</h3>
-            <ul class="ct-list"><li>Air defence decision layer</li><li>Air defence engagement</li><li>Layer coordination</li><li>Effector coordination</li><li>Engagement optimisation</li></ul>
+          <!-- the sphere: the main element of the block (canvas, contour.js; bends under the pointer) with the CONTOUR × Mosaic UXS label;
+               on desktop a half dome on the bottom edge, the wires meet its edge (data-edge = the sphere's diameter as a share of the box) -->
+          <div class="ct-int__hub ct-orb" data-int="hub" data-edge="0.92">
+            <canvas class="ct-orb__cv" aria-hidden="true"></canvas>
+            <p class="ct-orb__label"><b>CONTOUR</b><span>× Mosaic UXS</span></p>
+          </div>
+          <div class="ct-int__col">
+            <span class="ct-int__label">Interceptors</span>
+            <ul class="ct-int__out">
+              <li data-int="out" data-ech="L"><span class="ct-int__ech"><i class="ct-g ct-g--l"></i>L</span><div><b>Long range</b><span>STRILA</span></div></li>
+              <li data-int="out" data-ech="M"><span class="ct-int__ech"><i class="ct-g ct-g--m"></i>M</span><div><b>Mid range</b><span>STRILA · SPYS · SPYS HL</span></div></li>
+              <li data-int="out" data-ech="S"><span class="ct-int__ech"><i class="ct-g ct-g--s"></i>S</span><div><b>Self defence</b><span>SPYS · SPYS HL</span></div></li>
+            </ul>
+            <!-- the feedback: a dashed wire from here back into the dome -->
+            <p class="ct-int__fb" data-int="fb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 7H8a4 4 0 0 0 0 8h9"/><path d="M8 3L4 7l4 4"/></svg>Feedback: status and result</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CLOSED LOOP -->
-    <section class="section" id="integration">
+    <!-- H7 — corporate link and partners, each kind of relationship labelled -->
+    <section class="section" id="group" data-pnav="Group">
       <div class="container">
-        <div class="head">
-          <div class="head__l"><span class="kicker">Integration</span><h2 class="t-h1">From detection to result, in one closed loop.</h2></div>
+        <div class="head"><div class="head__l"><span class="kicker">Group and partners</span><h2 class="t-h1">Part of the Quantum Systems Group</h2></div>
+          <p class="t-body">QWI brings Ukrainian battlefield experience into the Quantum Systems Group — together scaling interceptor production for Ukraine and Allied air defence. <a class="more more--u" href="company.html#names">Brands and legal entities <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></p></div>
+        <p class="t-body mt-l">We supply under state contracts, directly to units of the Defence Forces, and via foundations and volunteer organisations.</p>
+        <h3 class="kicker mt-l">State bodies</h3>
+        <div class="logos logos--sm">
+          <div>Ministry of Defence of Ukraine</div>
+          <div>Special Operations Forces</div>
+          <div>Defence Intelligence of Ukraine</div>
+          <div>Defence Procurement Agency</div>
+          <div>State Special Communications Service</div>
         </div>
-        <div class="ct-sensors rv">
-          <span class="ct-sensors__label">Sensors &amp; information</span>
-          <ul><li>Radar</li><li>EO/IR</li><li>Passive sensors</li><li>Skymap</li><li>Partner systems</li></ul>
+        <h3 class="kicker mt-l">Programmes and platforms</h3>
+        <div class="logos logos--sm">
+          <div><img src="assets/img/united24.png" alt="" loading="lazy"><span>UNITED24</span></div>
+          <div><img src="assets/img/brave1.svg" alt="" loading="lazy"><span>BRAVE1</span></div>
+          <div><img src="assets/img/army-of-drones.png" alt="" loading="lazy" style="height:48px"><span>Army of Drones</span></div>
         </div>
-        <ol class="ct-loop">
-          <li class="rv"><b>01</b><h3>Mosaic</h3><span>Target · Task · Constraints</span><p>Builds the picture: what is in the air and what needs to be done.</p></li>
-          <li class="rv rv-d1 is-key"><b>02</b><h3>CONTOUR</h3><span>Boundary · Effector · Scenario</span><p>Decides how, when and with which effector to engage.</p></li>
-          <li class="rv rv-d2"><b>03</b><h3>Effector</h3><span>Target interception</span><p>The interceptor drone reaches and hits the target.</p></li>
-          <li class="rv rv-d3"><b>04</b><h3>Feedback</h3><span>Status · Telemetry · Result</span><p>Results flow back and sharpen the next decision.</p></li>
-        </ol>
       </div>
     </section>
 
-    <!-- H7 — corporate link and partners, each kind of relationship labelled -->
-    <section class="section" id="group">
-      <div class="container">
-        <div class="head"><div class="head__l"><span class="kicker">Group and partners</span><h2 class="t-h1">Part of the Quantum Systems Group</h2></div>
-          <p class="t-body">QWI brings Ukrainian battlefield experience into the Quantum Systems Group — together scaling interceptor production for Ukraine and Allied air defence. <a class="more more--u" href="company.html#names">Brands and legal entities <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></p></div>
-        <div class="partners rv">
-          <div><span class="kicker">Group</span><p class="t-h3 mt-s"><a href="https://quantum-systems.com" target="_blank" rel="noopener">Quantum Systems Group</a></p></div>
-        </div>
-        <p class="t-body mt-l">We supply under state contracts, directly to units of the Defence Forces, and via foundations and volunteer organisations.</p>
-        <h3 class="kicker mt-l">State bodies</h3>
-        <div class="logos logos--sm">
-          <div>Ministry of Defence of Ukraine</div>
-          <div>Special Operations Forces</div>
-          <div>Defence Intelligence of Ukraine</div>
-          <div>Defence Procurement Agency</div>
-          <div>State Special Communications Service</div>
-        </div>
-        <h3 class="kicker mt-l">Programmes and platforms</h3>
-        <div class="logos logos--sm">
-          <div><img src="assets/img/united24.png" alt="" loading="lazy"><span>UNITED24</span></div>
-          <div><img src="assets/img/brave1.svg" alt="" loading="lazy"><span>BRAVE1</span></div>
-          <div><img src="assets/img/army-of-drones.png" alt="" loading="lazy" style="height:48px"><span>Army of Drones</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- H8 — latest dated publications, with who published them -->
-    <section class="section bg-gray" id="latest">
-      <div class="container">
-        <div class="head"><div class="head__l"><span class="kicker">Latest</span><h2 class="t-h2">News and announcements</h2></div>
-          <a class="more more--u" href="news.html">All news <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
-        <div class="news" id="home-news"></div>
-      </div>
-    </section>
-
+    <!-- H8 — latest dated publications, with who published them -->
+    <section class="section section--rule" id="latest" data-pnav="News">
+      <div class="container">
+        <div class="head"><div class="head__l"><span class="kicker">Latest</span><h2 class="t-h2">News and announcements</h2></div>
+          <a class="more more--u" href="news.html">All news <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
+        <div class="news" id="home-news"></div>
+      </div>
+    </section>
+
     <div data-contact-section data-exits data-title="Request a CONTOUR briefing"></div>
   </main>
 
   <div id="site-footer"></div>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/pagenav.js"></script>
   <script src="assets/data/ukraine.js"></script>
   <script src="assets/data/ukraine-detail.js"></script>
   <script src="assets/js/contour.js"></script>

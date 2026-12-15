@@ -7,7 +7,8 @@
   <meta name="description" content="QWI Industries — Ukrainian developer of interceptor, reconnaissance and strike UAVs. Verified NATO supplier, ISO certified, part of the Quantum Systems Group.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Unbounded:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/header.css">
   <link rel="stylesheet" href="assets/css/main.css">
 </head>
 <body data-page="company">
@@ -23,14 +24,11 @@
     </section>
 
     <!-- C1 — profile and the short path to details, documents and confirmation -->
-    <nav class="quick" aria-label="On this page"><div class="container">
-      <a href="#names">Brands and legal entities</a><a href="#credentials">Quality and documents</a><a href="#partners">Partnerships</a><a href="#support">Support</a><a href="#contact">Request official confirmation</a>
-    </div></nav>
 
     <section class="section">
       <div class="container statement">
-        <span class="kicker rv">Who we are</span>
-        <p class="statement__text rv">QWI Industries develops and manufactures interceptor, reconnaissance and strike UAVs, ground control stations and related systems. <em>Our platforms operate on the front line every day, solving real tasks for units of Ukraine’s Defence Forces.</em></p>
+        <div class="statement__side rv"><span class="kicker">Who we are</span><img class="statement__logo" src="assets/img/logo-full-black.svg" alt="Quantum WIY Industries" width="264" height="64"></div>
+        <p class="statement__text rv">We develop and build interceptor, reconnaissance and strike drones and ground control stations. <em>They fly on the front line every day with Ukraine’s Defence Forces.</em></p>
       </div>
     </section>
 
@@ -38,31 +36,40 @@
       <div class="container numbers">
         <div class="rv rv-d1"><strong>10+</strong><span>Systems across cUAS, ISR and strike</span></div>
         <div class="rv rv-d2"><strong>100%</strong><span>Full-cycle manufacturing in Ukraine</span></div>
+        <div class="rv rv-d3"><strong>15,000</strong><span>STRILA interceptors contracted for Ukraine · <a href="news.html?cat=group">Mar 2026, Quantum Systems</a></span></div>
+      </div>
+    </section>
+
+    <!-- portfolio: one card per catalogue category -->
+    <section class="section pt-0" id="portfolio" data-pnav="Portfolio">
+      <div class="container">
+        <div class="head"><div class="head__l"><span class="kicker">Portfolio</span><h2 class="t-h2">Four product directions</h2></div>
+          <a class="more more--u" href="products.html">All products <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></div>
+        <div class="doms" id="home-domains" aria-label="Product categories"></div>
       </div>
     </section>
 
     <!-- C2 — why the site says QWI while documents and news say WIY -->
-    <section class="section bg-gray" id="names">
+    <section class="section bg-gray" id="names" data-pnav="Brands and legal entities">
       <div class="container">
         <div class="head"><div class="head__l"><span class="kicker">Brands and legal entities</span><h2 class="t-h1">QWI, WIY and Quantum WIY</h2></div>
-          <p class="t-body">The names you may meet on this site, in documents and in the news, and what each of them is. For a written confirmation, <a class="more more--u" href="#contact">request it here <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></p></div>
+          <p class="t-body">For a written confirmation, <a class="more more--u" href="#contact">request it here <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></p></div>
         <div class="names-wrap" id="org-names"></div>
       </div>
     </section>
 
     <!-- C5 — what can be checked: company records, certificates, product codification, and how quality is controlled -->
-    <section class="section" id="credentials">
+    <section class="section" id="credentials" data-pnav="Quality and documents">
       <div class="container">
         <div class="head"><div class="head__l"><span class="kicker">Quality and documents</span><h2 class="t-h1">What you can check</h2></div>
-          <p class="t-body">Each record shows who holds it and what it covers. Ask for the document behind any of them.</p></div>
+          <p class="t-body">Ask for the document behind any record.</p></div>
         <div class="recs">
           <article class="rec rv"><span class="kicker">Company record</span><h3>NCAGE code A44NJ</h3>
             <dl><div><dt>Holder</dt><dd>WIY Advanced Aerial Systems</dd></div><div><dt>Scope</dt><dd>Supplier listing in the NATO Codification System</dd></div></dl>
-            <p>Listed in the NATO supplier registry, which streamlines procurement logistics and cooperation with Allied nations.</p>
             <a class="more more--u" href="#contact" data-topic="official">Request confirmation <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></article>
           <article class="rec rv rv-d1"><span class="kicker">Product codification</span><h3>NATO Stock Numbers</h3>
             <dl><div><dt>Scope</dt><dd>STRILA, KRUK, SEEMKA and POMSTA X</dd></div></dl>
-            <p>These products carry NATO Stock Numbers. NSN is a codification mark, not a product stage.</p>
+            <p>A codification mark, not a product stage.</p>
             <a class="more more--u" href="#contact" data-topic="docs">Request product documents <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg></a></article>
           <article class="rec rv rv-d2"><span class="kicker">Certificate</span><h3>ISO certified production</h3>
             <dl><div><dt>Details</dt><dd>Standard, issuer and validity on request</dd></div></dl>
@@ -73,13 +80,13 @@
         </div>
         <div class="split mt-l" style="align-items:start">
           <div class="split__body"><span class="kicker">Quality control</span></div>
-          <p class="t-body">Every unit undergoes multi-stage testing and documented quality control — from incoming inspection of components to pre-shipment checks.</p>
+          <p class="t-body">Every unit is tested at several stages, from incoming components to pre-shipment.</p>
         </div>
       </div>
     </section>
 
     <!-- C6 — kind of each relationship: group, joint venture, public bodies and programmes -->
-    <section class="section" id="partners">
+    <section class="section" id="partners" data-pnav="Partnerships">
       <div class="container">
         <div class="head"><div class="head__l"><span class="kicker">Partnerships</span><h2 class="t-h1">Group, joint venture and partners</h2></div>
           <p class="t-body">We supply under state contracts, directly to units of the Defence Forces, and via foundations and volunteer organisations.</p></div>
@@ -109,14 +116,14 @@
       <div class="bleed__cap"><div class="container"><h2 class="t-display balance" style="max-width:16ch">From the front line to full-rate production</h2></div></div>
     </div>
 
-    <section class="section bg-black" id="support">
+    <section class="section bg-black" id="support" data-pnav="Support">
       <div class="container split split--rev">
         <div class="split__media rv"><img src="assets/img/photo/placeholder-crew-field.webp" alt="" loading="lazy"></div>
         <div class="split__body rv rv-d1">
           <span class="kicker">Training &amp; support</span>
           <h2 class="t-h1">We stay with the crew after delivery</h2>
           <ul class="ticks">
-            <li><b>01</b><span>Operator training: ground control station, piloting, interception tactics and crew coordination — theory and field practice.</span></li>
+            <li><b>01</b><span>Operator training: GCS, piloting and interception tactics, in class and in the field.</span></li>
             <li><b>02</b><span>12-month warranty with repair and maintenance; post-warranty service on request.</span></li>
             <li><b>03</b><span>Software and firmware updates throughout the product lifecycle.</span></li>
             <li><b>04</b><span>Operational and mission-use consulting.</span></li>
@@ -132,5 +139,6 @@
   <div id="site-footer"></div>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/pagenav.js"></script>
 </body>
 </html>

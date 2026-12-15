@@ -18,114 +18,40 @@
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3v13M6 10l6 6 6-6M4 21h16"/></svg>',
     shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>',
   };
-  const url = (p) => (PAGE[p.slug] || `product.html?p=${p.slug}`);
-  const PAGE = { spys: 'spys.html' };   // products that already have their own page in the new style
+  const url = window.WIY.productUrl;
   const domUrl = (id) => `products.html#${id}`;
-  const esc = (s) => String(s).replace(/&(?!amp;)/g, '&amp;');
 
-  /* ---------- Header ---------- */
+  /* ---------- Header: the same bar on every page (design of the SPYS page, styles in header.css) ---------- */
   function header() {
-    const megaProducts = (d) => `
-      <div class="mega"><div class="container mega__in">
-        <div class="mega__intro">
-          <h3>${d.title}</h3><p>${d.lead}</p>
-          <a class="more more--u" href="${domUrl(d.id)}">All ${d.title.toLowerCase()} systems ${I.arrow}</a>
-        </div>
-        <div class="mega__items">
-          ${byDomain(d.id).map((p) => `
-            <a class="mega-item" href="${url(p)}">
-              <div class="mega-item__img"><img ${p.imageCover ? 'class="cover"' : ''} src="${p.image}" alt="" loading="lazy"></div>
-              <div><b>${p.name}</b><span>${p.role}</span></div>
-            </a>`).join('')}
-        </div>
-      </div></div>`;
-
-    const company = `
-      <div class="mega"><div class="container mega__in">
-        <div class="mega__intro">
-          <h3>Company</h3>
-          <p>QWI Industries develops combat-proven unmanned systems for air defence and tactical operations. A Quantum Systems Group company.</p>
-        </div>
-        <div class="mega__list">
-          ${[['About us', 'company.html'], ['Certifications', 'company.html#credentials'], ['Training & support', 'company.html#support'],
-             ['News', 'news.html'], ['Careers', 'careers.html'], ['Partners', 'company.html#partners'],
-             ['Contact us', 'contacts.html'], ['Talk to sales', 'contacts.html#contact'], ['Quantum Systems Group', 'https://quantum-systems.com']]
-            .map(([t, h]) => `<a href="${h}">${esc(t)} ${I.arrow}</a>`).join('')}
-        </div>
-      </div></div>`;
-
-    const cur = body.dataset.domain;
-    const html = `
+    const page = body.dataset.page;
+    const prod = page === 'product' ? bySlug(new URLSearchParams(location.search).get('p')) : null;
+    const cta = prod ? ['Request specifications', `contacts.html?topic=docs&amp;product=${prod.slug}#contact`] : ['Talk to sales', 'contacts.html#contact'];
+    document.getElementById('site-header').outerHTML = `
       <header class="hdr" id="hdr">
-        <div class="container hdr__in">
-          <a class="brand" href="index.html" aria-label="QWI — home">
-            <img class="logo-l" src="assets/img/logo-qwi-white.svg" alt="QWI" width="46" height="30">
-            <img class="logo-d" src="assets/img/logo-qwi-black.svg" alt="" width="46" height="30">
-            <span class="brand__sep" aria-hidden="true"></span>
-            <span class="brand__tag">Protecting<br>the sky.</span>
-          </a>
-          <ul class="menu">
-            ${domains.map((d) => `<li data-mega><a class="menu__a" href="${domUrl(d.id)}" ${cur === d.id ? 'aria-current="page"' : ''}>${d.name}</a>${megaProducts(d)}</li>`).join('')}
-          </ul>
-          <div class="hdr__right">
-            <ul class="menu"><li><a class="menu__a" href="products.html" ${body.dataset.page === 'products' ? 'aria-current="page"' : ''}>All products</a></li><li data-mega><a class="menu__a" href="company.html">Company</a>${company}</li></ul>
-            <span class="lang-btn" role="group" aria-label="Language">${I.globe}<b>EN</b><span class="lang-off" title="Ukrainian version in preparation" aria-disabled="true">UA</span></span>
-            <button class="burger" type="button" aria-label="Menu" aria-expanded="false"><i></i></button>
-          </div>
+        <a class="hdr__logo" href="index.html" aria-label="QWI — home"><img src="assets/img/logo-qwi-black.svg" alt="QWI" width="43" height="28"></a>
+        <nav class="hdr__nav" aria-label="Products">${window.WIY.nav.html(page, prod && prod.domain)}</nav>
+        <div class="hdr__side">
+          ${window.WIY.nav.company(page)}
+          <span class="hdr__lang" role="group" aria-label="Language"><b>EN</b> / <span class="lang-off" title="Ukrainian version in preparation" aria-disabled="true">UA</span></span>
+          <a class="hdr__cta" href="${cta[1]}">${cta[0]}</a>
+          <button class="hdr__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mnav"><i></i></button>
         </div>
       </header>
-      <nav class="mnav" aria-label="Mobile">
-        ${domains.map((d) => `
-          <details><summary>${d.title}${I.plus}</summary><ul>
-            ${byDomain(d.id).map((p) => `<li><a href="${url(p)}">${p.name}<span>${p.role}</span></a></li>`).join('')}
-            <li><a href="${domUrl(d.id)}"><b>All ${d.title.toLowerCase()}</b></a></li>
-          </ul></details>`).join('')}
-        <details><summary>Company${I.plus}</summary><ul>
-          <li><a href="company.html">About us</a></li><li><a href="news.html">News</a></li>
-          <li><a href="careers.html">Careers</a></li><li><a href="contacts.html">Contact</a></li>
-        </ul></details>
-        <a class="btn" href="contacts.html#contact">Talk to sales ${I.arrow}</a>
-        <span class="lang-btn" role="group" aria-label="Language">${I.globe}<b>EN</b><span class="lang-off" aria-disabled="true">UA · in preparation</span></span>
-      </nav>`;
-    document.getElementById('site-header').outerHTML = html;
+      <nav class="mnav" id="mnav" aria-label="Mobile" hidden>${window.WIY.nav.mobile(page, cta, prod && prod.domain)}</nav>`;
   }
 
   function bindHeader() {
-    const hdr = document.getElementById('hdr');
-    const items = hdr.querySelectorAll('[data-mega]');
-    let t;
-    const close = () => { items.forEach((i) => i.classList.remove('is-open')); hdr.classList.remove('is-open'); };
-    items.forEach((li) => {
-      li.addEventListener('mouseenter', () => { clearTimeout(t); close(); li.classList.add('is-open'); hdr.classList.add('is-open'); });
-      li.addEventListener('mouseleave', () => { t = setTimeout(close, 140); });
-      li.addEventListener('focusin', () => { close(); li.classList.add('is-open'); hdr.classList.add('is-open'); });
-    });
-    const burger = hdr.querySelector('.burger');
-    document.addEventListener('keydown', (e) => {
-      if (e.key !== 'Escape') return;
-      close();
-      if (document.documentElement.classList.contains('is-nav-open')) {   // mobile menu: close and return focus to its button
-        document.documentElement.classList.remove('is-nav-open'); burger.setAttribute('aria-expanded', 'false'); burger.focus();
-      }
-    });
-
-    burger.addEventListener('click', () => {
-      const open = document.documentElement.classList.toggle('is-nav-open');
-      hdr.classList.toggle('is-open', open);
+    window.WIY.nav.bind();
+    const mnav = document.getElementById('mnav');
+    const burger = document.querySelector('.hdr__burger');
+    const setOpen = (open) => {
+      mnav.hidden = !open;
       burger.setAttribute('aria-expanded', String(open));
-    });
-
-    // Solid on scroll, hide on scroll-down / show on scroll-up (QS behaviour)
-    let last = 0;
-    const onScroll = () => {
-      const y = scrollY;
-      hdr.classList.toggle('is-solid', y > 40);
-      const hide = y > last && y > 400 && !hdr.classList.contains('is-open');
-      hdr.classList.toggle('is-hidden', hide);
-      last = y;
+      document.documentElement.classList.toggle('is-nav-open', open);
     };
-    addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    burger.addEventListener('click', () => setOpen(mnav.hidden));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !mnav.hidden) { setOpen(false); burger.focus(); } });
+    mnav.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
   }
 
   /* ---------- Footer ---------- */
@@ -143,7 +69,7 @@
         <div class="container">
           <div class="ftr__top">
             <div class="ftr__brand">
-              <img src="assets/img/logo-qwi-white.svg" alt="QWI" width="55" height="36">
+              <img class="ftr__logo" src="assets/img/logo-full-white.svg" alt="Quantum WIY Industries" width="198" height="48">
               <p>QWI Industries — Ukrainian developer and manufacturer of interceptor, reconnaissance and strike UAVs and ground control systems.</p>
               <a class="ftr__group" href="https://quantum-systems.com" target="_blank" rel="noopener">A company of <img src="assets/img/qs-logo-white.svg" alt="Quantum Systems"></a>
             </div>
@@ -183,9 +109,9 @@
   // Topic of the request: sets the copy and which fields are relevant. Role (who is writing) is a separate, optional field.
   const TOPICS = {
     sales: { t: 'Sales enquiry', kicker: 'Talk to sales', org: true, product: true,
-      lead: 'Leave your details and a short description of your request. Our sales team will reply with the product catalogue, a recommended configuration and next steps.' },
+      lead: 'We reply with the catalogue, a recommended configuration and next steps.' },
     official: { t: 'Official correspondence / verification', kicker: 'Official correspondence', org: true, product: false,
-      lead: 'Request a written confirmation of company details or documents, or check that a message really comes from QWI.' },
+      lead: 'We also confirm that a message really comes from QWI.' },
     docs: { t: 'Product documentation', kicker: 'Documentation', org: true, product: true,
       lead: 'Tell us which system and which materials you need. Documents are shared after we verify your organisation.' },
     support: { t: 'Technical support / warranty', kicker: 'Support', org: false, product: true,
@@ -193,25 +119,25 @@
     press: { t: 'Press & media', kicker: 'Press', org: false, product: false,
       lead: 'Send your media request: the publication, the topic and your deadline.' },
     careers: { t: 'Careers', kicker: 'Careers', org: false, product: false,
-      lead: 'Tell us about yourself and the role you are interested in.' },
+      lead: 'Your experience, the area you want to work in and where you are based.' },
     other: { t: 'Other', kicker: 'Get in contact', org: false, product: false,
       lead: 'Leave your details and a short description of your request.' },
   };
-  const NO_SECRETS = `Do not submit classified, operationally sensitive or restricted information through this form. If you need to share such information, first ask us for an appropriate channel.${org.docs.privacy ? ` <a href="${org.docs.privacy}">Privacy policy</a>` : ''}`;
+  const NO_SECRETS = `Do not send classified or operationally sensitive information through this form.${org.docs.privacy ? ` <a href="${org.docs.privacy}">Privacy policy</a>` : ''}`;
 
   function contact(el) {
     const topic = TOPICS[qs.get('topic')] ? qs.get('topic') : (TOPICS[el.dataset.topic] ? el.dataset.topic : 'sales');
     // a job applicant sees what to send, not the commercial channels and supplier details
     const info = el.dataset.topic === 'careers'
-      ? `<p class="t-body contact__hint">Tell us about your experience, the area you would like to work in and where you are based. A link to your CV, portfolio or profile is welcome. Do not send copies of personal documents.</p>`
-      : `<dl>
+      ? `<p class="t-body contact__hint">A CV link is welcome; no copies of personal documents.</p>`
+      : `${el.dataset.channels === 'off' ? '' : `<dl>
               ${org.contacts.filter((c) => c.id !== 'phone').map((c) => `<div><dt>${c.label}</dt><dd><a href="${c.href}">${c.value}</a></dd></div>`).join('')}
               <div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div>
-            </dl>
+            </dl>`}
             <div class="verify">${I.shield}<span>Due to wartime conditions we verify every party we engage with. For sales and documentation requests, please introduce your organisation.</span></div>
             ${el.dataset.exits === undefined ? '' : `<p class="contact__exits">Not about this topic? <a href="company.html#names">Company details</a> · <a href="contacts.html?topic=support#contact">Technical support</a></p>`}`;
     el.outerHTML = `
-      <section class="section bg-black" id="contact">
+      <section class="section bg-black" id="contact"${el.dataset.pnav ? ` data-pnav="${el.dataset.pnav}"` : ''}>
         <div class="container contact">
           <div class="contact__info">
             <span class="kicker" data-topic-kicker>${TOPICS[topic].kicker}</span>
@@ -400,7 +326,7 @@
 
   /* ---------- Product page ---------- */
   function product(root) {
-    if (PAGE[qs.get('p')]) { location.replace(PAGE[qs.get('p')]); return; }   // the old template is replaced by the product's own page
+    if (window.WIY.PAGES[qs.get('p')]) { location.replace(window.WIY.PAGES[qs.get('p')]); return; }   // the old template is replaced by the product's own page
     const p = bySlug(qs.get('p'));
     if (!p) {   // unknown address: say so, never fall back to another product
       document.title = 'Product not found | QWI Industries';
@@ -424,7 +350,7 @@
     const sections = [['overview', 'Overview'], ['capabilities', 'Capabilities'], ...(p.flagship ? [['mission', 'Mission profile']] : []), ['specs', 'Specifications'],
       ['documents', 'Documents'], ...(pnews.length ? [['product-news', 'News']] : []), ['support', 'Support']];
     // identity line: category always; status and page date only when known
-    const ident = [`${d.title} · ${p.role}`, `by ${org.brand}`, main ? `Variant of <a href="${url(main)}">${main.name}</a>` : '',
+    const ident = [`${d.title} · ${p.role}`, main ? `Variant of <a href="${url(main)}">${main.name}</a>` : '',
       p.updated ? `Page updated ${p.updated}` : ''].filter(Boolean);
 
     root.innerHTML = `
@@ -439,16 +365,11 @@
         </div></div>
       </section>
 
-      <div class="subnav"><div class="container">
-        <span class="subnav__name">${p.name}</span>
-        <nav aria-label="On this page">${sections.map(([id, t]) => `<a href="#${id}">${t}</a>`).join('')}</nav>
-        <a class="btn btn--sm" href="#contact" data-topic="sales" data-product="${p.slug}">Request information</a>
-      </div></div>
 
       <section class="section" id="overview">
         <div class="container intro">
           <h2 class="t-h2 rv balance">${p.tagline}</h2>
-          <div class="intro__text rv rv-d1">${p.intro.map((t) => `<p>${t}</p>`).join('')}</div>
+          ${p.intro.length ? `<div class="intro__text rv rv-d1">${p.intro.map((t) => `<p>${t}</p>`).join('')}</div>` : ''}
         </div>
       </section>
 
@@ -491,17 +412,6 @@
               .map(([t, x], k) => `<li style="border-top:1px solid var(--line-inv)"><b>0${k + 1}</b><span><span style="color:#fff;font-weight:500">${t}</span><br>${x}</span></li>`).join('')}
           </ol>
         </div>
-      </section>
-      <section class="section">
-        <div class="container split split--rev">
-          <div class="split__media rv"><img src="assets/img/photo/gcs-osd.webp" alt="QWI ground control station interface" loading="lazy"></div>
-          <div class="split__body rv rv-d1">
-            <span class="kicker">Ground control station</span>
-            <h2 class="t-h1">One platform. Total operational control.</h2>
-            <p class="t-lead t-body">Purpose-built for STRILA combat operations: an antenna module and a protected control case with two monitors. Radar integration directs the interceptor automatically; OSD prompts show bearing, altitude and velocity in real time.</p>
-            <a class="more more--u" href="product.html?p=qwi-gcs">Discover QWI GCS ${I.arrow}</a>
-          </div>
-        </div>
       </section>` : ''}
 
       ${p.gallery && p.gallery.length > 1 ? `<section class="section pt-0"><div class="container gallery">${p.gallery.map((g) => `<figure class="rv"><img src="${g}" alt="" loading="lazy"></figure>`).join('')}</div></section>` : ''}
@@ -518,8 +428,7 @@
 
       <section class="section" id="documents">
         <div class="container split" style="align-items:start">
-          <div class="split__body"><span class="kicker">Documents</span><h2 class="t-h2">Materials you can pass on</h2>
-            <p class="t-body">Each document carries its own edition and date. They may differ from the date of this page and of the news below.</p></div>
+          <div class="split__body"><span class="kicker">Documents</span><h2 class="t-h2">Materials you can pass on</h2></div>
           <div class="dl">
             ${(p.docs || []).map((x) => `<a href="${x.url}" download><b>${x.title}</b><span>${[x.format, x.lang, x.edition, x.date, x.access].filter(Boolean).join(' · ')} ${I.download}</span></a>`).join('')}
             <a href="#contact" data-topic="docs" data-product="${p.slug}"><b>${(p.docs || []).length ? 'Ask about another edition or language' : `Request the ${p.name} tech sheet and brochure`}</b><span>On request ${I.arrow}</span></a>
@@ -539,8 +448,7 @@
         <div class="container split" style="align-items:start">
           <div class="split__body"><span class="kicker">Support</span><h2 class="t-h2">After delivery</h2></div>
           <div class="t-body">
-            <p>Warranty, crew training and software updates for ${p.name} follow QWI’s general support terms.</p>
-            <p class="mt-s"><a class="more more--u" href="company.html#support">General support terms ${I.arrow}</a></p>
+            <p><a class="more more--u" href="company.html#support">General support terms ${I.arrow}</a></p>
             <p class="mt-s"><a class="more more--u" href="#contact" data-topic="support" data-product="${p.slug}">Contact technical support ${I.arrow}</a></p>
           </div>
         </div>
@@ -551,7 +459,7 @@
     if (more) more.innerHTML = related.length ? `
       <section class="section" data-rail>
         <div class="container">
-          <div class="head"><div class="head__l"><span class="kicker">${d.name}</span><h2 class="t-h2">Explore more ${d.title.toLowerCase()} systems</h2></div>
+          <div class="head"><div class="head__l"><span class="kicker">${d.name}</span><h2 class="t-h2">${{ cuas: 'More interceptors', isr: 'More reconnaissance drones', strike: 'More strike drones' }[d.id] || `More from ${d.title}`}</h2></div>
             <div class="rail-ctrl"><button data-dir="-1" aria-label="Previous">${I.left}</button><button data-dir="1" aria-label="Next">${I.arrow}</button></div></div>
           <div class="rail">${related.map(card).join('')}</div>
         </div>
@@ -559,16 +467,8 @@
       <section class="section"><div class="container"><a class="more more--u" href="products.html">Back to all products ${I.arrow}</a></div></section>`;
 
     const sel = document.querySelector('#f6'); if (sel) sel.value = p.slug;
-  }
-
-  /* ---------- Sub-nav active state ---------- */
-  function subnav() {
-    const links = [...document.querySelectorAll('.subnav nav a')];
-    if (!links.length) return;
-    const io = new IntersectionObserver((es) => es.forEach((e) => {
-      if (e.isIntersecting) links.forEach((l) => l.classList.toggle('is-active', l.hash === '#' + e.target.id));
-    }), { rootMargin: '-40% 0px -55% 0px' });
-    links.forEach((l) => { const s = document.querySelector(l.hash); if (s) io.observe(s); });
+    // the page navigation (pagenav.js) reads its links from the sections
+    sections.forEach(([id, t]) => { const s = document.getElementById(id); if (s) s.dataset.pnav = t; });
   }
 
   /* ---------- Reveal + parallax ---------- */
@@ -600,7 +500,7 @@
   const el = (id) => document.getElementById(id);
   if (el('catalog')) catalog(el('catalog'));
   if (el('product')) product(el('product'));
-  if (el('home-products')) el('home-products').innerHTML = products.filter((p) => p.domain !== 'gcs').map(card).join('');
+  if (el('home-products')) el('home-products').innerHTML = products.map(card).join('');
   if (el('home-news')) el('home-news').innerHTML = news.slice(0, 3).map(post).join('');
   if (el('news-list')) newsPage(el('news-list'), el('news-tabs'), el('news-empty'));
   if (el('org-contacts')) {   // who to write to, by purpose: one line of responsibility and one channel each
@@ -608,8 +508,8 @@
     const mail = (c) => c && `<a href="${c.href}">${c.value}</a>`;
     const form = (topic, t) => `<a href="contacts.html?topic=${topic}#contact" data-topic="${topic}">${t}</a>`;
     el('org-contacts').innerHTML = [
-      ['Official correspondence', 'Written confirmation of company details and documents; checking that a message comes from QWI.', form('official', 'Send a request')],
-      ['Documents', 'Product documentation, editions and languages. Shared after we verify your organisation.', form('docs', 'Send a request')],
+      ['Official correspondence', 'Confirming company details; checking a message is from QWI.', form('official', 'Send a request')],
+      ['Documents', 'Shared after we verify your organisation.', form('docs', 'Send a request')],
       ['Support', 'Warranty, repair, training and software updates for delivered systems.', mail(ch('support')) || form('support', 'Send a request')],
       ['Sales', 'Catalogues, offers and configurations.', mail(ch('sales')) || form('sales', 'Send a request')],
       ['General', 'Everything else.', [mail(ch('general')), ch('phone') && mail(ch('phone'))].filter(Boolean).join('<br>')],
@@ -618,7 +518,7 @@
     ].map(([k, n, v]) => `<div><span class="kicker">${k}</span><p class="t-h3 mt-s">${v}</p><span>${n}</span></div>`).join('');
     el('org-contacts').insertAdjacentHTML('afterend', `<dl class="org-req"><div><dt>Legal entity</dt><dd>${org.legalName}</dd></div><div><dt>NCAGE code</dt><dd>${org.ncage}</dd></div></dl>
       <p class="t-body org-req__note">How the names QWI, WIY and Quantum WIY relate: <a class="more more--u" href="company.html#names">Brands and legal entities ${I.arrow}</a><br>
-      To check that a message really comes from QWI, send a request with the topic <a href="contacts.html?topic=official#contact" data-topic="official">Official correspondence</a>.</p>`);
+      </p>`);
   }
   if (el('org-names')) {   // Company → brands and legal entities
     el('org-names').innerHTML = `<table class="names"><thead><tr><th>Name</th><th>Role</th><th>Where you see it</th><th>Source</th></tr></thead><tbody>
@@ -635,7 +535,7 @@
         <div class="dom__body"><span class="kicker">${d.name}</span><b>${d.title} ${I.arrow}</b><span>${byDomain(d.id).length} ${byDomain(d.id).length === 1 ? 'system' : 'systems'}</span></div></a>`).join('');
   }
   if (el('status-legend')) {
-    el('status-legend').innerHTML = `${WIY.statuses.map(([k, t]) => `<span><b>${k}</b> ${t}</span>`).join('')}<span><b class="tag tag--doc">NSN</b> NATO Stock Number assigned. A codification mark, not a stage.</span> <a href="#gl-h">All terms</a>`;
+    el('status-legend').innerHTML = `${WIY.statuses.map(([k, t]) => `<span><b>${k}</b></span>`).join('')}<span><b class="tag tag--doc">NSN</b></span> <a href="#gl-h">Glossary ↓</a>`;
   }
   if (el('gl-status')) el('gl-status').innerHTML = WIY.statuses.map(([k, t]) => `<div><dt>${k}</dt><dd>${t}</dd></div>`).join('');
   if (el('hero')) slider(el('hero'));
@@ -643,7 +543,6 @@
   bindHeader();
   bindForms();
   rails();
-  subnav();
   reveal();
   parallax();
 })();
